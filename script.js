@@ -1,328 +1,579 @@
-// ==========================================
-// 1. VIDEO BÌA + AVATAR TÍCH HỢP (cover.mp4)
-// ==========================================
-const DRIVE_ID = "1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp";
-const TELEGRAM_HANDLE = "@tung_tungsahurrr";
+(() => {
+  /* =========================================================
+     1. CẤU HÌNH DỰ ÁN & FALLBACK ẢNH
+     ========================================================= */
+  const CONFIG = {
+    PROFILE_URL: "https://long2010-dotcom.github.io/RioProfile/",
+    FALLBACK_IMG: "https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800",
+    BASE_VIEWS: 8203,
+    COUNTER_ENDPOINT: "https://api.counterapi.dev/v1/rio-profile-rioysl/unique-ip-views",
+    STORAGE_IPS_KEY: "rio_counted_ips",
+    STORAGE_VIEWS_KEY: "rio_cached_views",
+    GALLERY_IMAGES: ["img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg"]
+  };
 
-const coverVideo = document.getElementById("cover-video");
-const coverFallback = document.getElementById("cover-fallback");
-const lightbox = document.getElementById("media-lightbox");
-const lightboxVideo = document.getElementById("lightbox-video");
-const lightboxFallback = document.getElementById("lightbox-fallback");
-const lightboxMuteBtn = document.getElementById("lightbox-mute");
-
-let hasCoverVideo = true;
-
-function switchCoverToImage() {
-  hasCoverVideo = false;
-  coverVideo.classList.add("is-hidden");
-  coverFallback.classList.remove("is-hidden");
-  lightboxVideo.classList.add("is-hidden");
-  lightboxFallback.classList.remove("is-hidden");
-  lightboxMuteBtn.classList.add("is-hidden");
-}
-
-// Nếu chưa up file cover.mp4 thì tự chuyển sang ảnh tĩnh dự phòng
-const coverSource = coverVideo.querySelector("source");
-coverSource.addEventListener("error", switchCoverToImage);
-coverVideo.addEventListener("error", switchCoverToImage);
-
-function attachImageFallback(imgEl) {
-  let step = 0;
-  imgEl.addEventListener("error", () => {
-    step += 1;
-    if (step === 1) {
-      imgEl.src = `https://lh3.googleusercontent.com/d/${DRIVE_ID}=s800`;
-    } else if (step === 2) {
-      imgEl.src = `https://drive.google.com/thumbnail?id=${DRIVE_ID}&sz=w800`;
-    } else {
-      imgEl.src =
-        "https://ui-avatars.com/api/?name=Tung+Sahur&background=0b0c10&color=ffffff&size=512&bold=true";
-    }
-  });
-}
-attachImageFallback(coverFallback);
-attachImageFallback(lightboxFallback);
-
-// Mở phóng to khi nhấn vào vòng tròn avatar trên video
-document.getElementById("cover-zoom-btn").addEventListener("click", () => {
-  lightbox.classList.add("open");
-  if (hasCoverVideo) {
-    lightboxVideo.currentTime = coverVideo.currentTime || 0;
-    lightboxVideo.play().catch(() => {});
+  // Tự động thay ảnh dự phòng Drive nếu ảnh cục bộ lỗi/chưa upload
+  function bindImageFallbacks(root = document) {
+    root.querySelectorAll("img").forEach((img) => {
+      if (img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "1";
+      img.addEventListener("error", () => {
+        const fb = img.dataset.fallback || CONFIG.FALLBACK_IMG;
+        if (img.src !== fb) {
+          img.src = fb;
+        }
+      });
+    });
   }
-});
+  bindImageFallbacks();
 
-function closeLightbox() {
-  lightbox.classList.remove("open");
-  lightboxVideo.pause();
-  lightboxVideo.muted = true;
-  lightboxMuteBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i> Tiếng';
-}
+  /* =========================================================
+     2. TOAST THÔNG BÁO
+     ========================================================= */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
 
-document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
-lightbox.addEventListener("click", (e) => {
-  if (e.target === lightbox) closeLightbox();
-});
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+    }, 2400);
+  }
 
-lightboxMuteBtn.addEventListener("click", () => {
-  lightboxVideo.muted = !lightboxVideo.muted;
-  lightboxMuteBtn.innerHTML = lightboxVideo.muted
-    ? '<i class="fa-solid fa-volume-xmark"></i> Tiếng'
-    : '<i class="fa-solid fa-volume-high"></i> Tắt tiếng';
-});
+  /* =========================================================
+     3. 5 BẢNG MÀU LOANG XEN KẼ TỰ ĐỘNG MỖI 4.5 GIÂY
+     ========================================================= */
+  const AURA_PALETTES = [
+    {
+      name: "Bạc Bạch Kim",
+      aura1: "rgba(218, 226, 238, 0.22)",
+      aura2: "rgba(146, 156, 174, 0.16)",
+      aura3: "rgba(244, 247, 252, 0.12)",
+      rim: "rgba(226, 232, 242, 0.34)"
+    },
+    {
+      name: "Xanh Đêm Băng",
+      aura1: "rgba(110, 168, 230, 0.22)",
+      aura2: "rgba(56, 98, 162, 0.18)",
+      aura3: "rgba(182, 218, 252, 0.12)",
+      rim: "rgba(154, 198, 244, 0.34)"
+    },
+    {
+      name: "Tím Khói",
+      aura1: "rgba(164, 134, 214, 0.22)",
+      aura2: "rgba(102, 78, 148, 0.18)",
+      aura3: "rgba(210, 194, 240, 0.11)",
+      rim: "rgba(192, 172, 232, 0.32)"
+    },
+    {
+      name: "Đỏ Rượu Sương",
+      aura1: "rgba(186, 86, 108, 0.22)",
+      aura2: "rgba(124, 48, 66, 0.18)",
+      aura3: "rgba(224, 152, 168, 0.11)",
+      rim: "rgba(214, 136, 154, 0.32)"
+    },
+    {
+      name: "Ngọc Lục Bảo Mờ",
+      aura1: "rgba(86, 174, 146, 0.21)",
+      aura2: "rgba(44, 114, 96, 0.17)",
+      aura3: "rgba(162, 224, 204, 0.11)",
+      rim: "rgba(138, 208, 186, 0.32)"
+    }
+  ];
 
-// ==========================================
-// 2. ĐỒNG HỒ GIỜ VIỆT NAM
-// ==========================================
-function updateClock() {
-  const now = new Date();
-  document.getElementById("live-clock").textContent = now.toLocaleTimeString("vi-VN", {
+  let currentPaletteIndex = 0;
+  let paletteInterval = null;
+
+  function applyPalette(index, notify = false) {
+    const p = AURA_PALETTES[index % AURA_PALETTES.length];
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--aura-1", p.aura1);
+    rootStyle.setProperty("--aura-2", p.aura2);
+    rootStyle.setProperty("--aura-3", p.aura3);
+    rootStyle.setProperty("--rim-tint", p.rim);
+    if (notify) {
+      showToast(`Bảng màu: ${p.name}`);
+    }
+  }
+
+  function startAutoPalette() {
+    clearInterval(paletteInterval);
+    paletteInterval = setInterval(() => {
+      currentPaletteIndex = (currentPaletteIndex + 1) % AURA_PALETTES.length;
+      applyPalette(currentPaletteIndex, false);
+    }, 4500);
+  }
+
+  applyPalette(0, false);
+  startAutoPalette();
+
+  const dockThemeBtn = document.getElementById("dockThemeBtn");
+  if (dockThemeBtn) {
+    dockThemeBtn.addEventListener("click", () => {
+      currentPaletteIndex = (currentPaletteIndex + 1) % AURA_PALETTES.length;
+      applyPalette(currentPaletteIndex, true);
+      startAutoPalette();
+    });
+  }
+
+  /* =========================================================
+     4. ĐỒNG HỒ GIỜ VIỆT NAM (Asia/Ho_Chi_Minh)
+     ========================================================= */
+  const vnClockEl = document.getElementById("vnClock");
+  const vnFormatter = new Intl.DateTimeFormat("vi-VN", {
     timeZone: "Asia/Ho_Chi_Minh",
-    hour12: false,
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
+    hour12: false
   });
-}
-updateClock();
-setInterval(updateClock, 10000);
 
-// ==========================================
-// 3. ĐẾM LƯỢT XEM GỐC 8203 + CHECK IP
-// ==========================================
-const BASE_VIEWS = 8203;
-const COUNTER_NAMESPACE = "rio-profile-rioysl";
-const COUNTER_KEY = "unique-ip-views";
-let currentIpStatus = "Đang xác thực IP...";
-let targetViews = BASE_VIEWS;
-let introFinished = !document.body.classList.contains("intro-active");
-let viewsReady = false;
-
-function animateCount(el, start, end, duration = 1000) {
-  const t0 = performance.now();
-  function tick(now) {
-    const p = Math.min((now - t0) / duration, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.floor(start + (end - start) * eased).toLocaleString("vi-VN");
-    if (p < 1) requestAnimationFrame(tick);
+  function updateClock() {
+    if (vnClockEl) {
+      vnClockEl.textContent = vnFormatter.format(new Date());
+    }
   }
-  requestAnimationFrame(tick);
-}
+  updateClock();
+  setInterval(updateClock, 1000);
 
-function tryPlayViewAnimation() {
-  if (!introFinished || !viewsReady) return;
-  animateCount(document.getElementById("view-count"), BASE_VIEWS, targetViews);
-}
-
-window.addEventListener("profile:intro-done", () => {
-  introFinished = true;
-  tryPlayViewAnimation();
-  if (hasCoverVideo) coverVideo.play().catch(() => {});
-});
-
-async function initIpViewCounter() {
-  let ip = "unknown";
-  try {
-    const res = await fetch("https://api.ipify.org?format=json");
-    const data = await res.json();
-    ip = data.ip || "unknown";
-  } catch {
-    ip = "fallback-client";
+  /* =========================================================
+     5. COPY TELEGRAM & CHIA SẺ LINK
+     ========================================================= */
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
   }
 
-  const countedIps = JSON.parse(localStorage.getItem("rio_counted_ips") || "[]");
-  const isNewIp = !countedIps.includes(ip);
-  let dynamicViews = Number(localStorage.getItem("rio_cached_views") || 0);
-
-  try {
-    const url = isNewIp
-      ? `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}/up`
-      : `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${COUNTER_KEY}`;
-    const res = await fetch(url);
-    if (res.ok) {
-      const json = await res.json();
-      if (typeof json.count === "number") dynamicViews = json.count;
-      if (isNewIp) {
-        countedIps.push(ip);
-        localStorage.setItem("rio_counted_ips", JSON.stringify(countedIps));
+  const copyTelegramBtn = document.getElementById("copyTelegramBtn");
+  if (copyTelegramBtn) {
+    copyTelegramBtn.addEventListener("click", async () => {
+      const handle = copyTelegramBtn.dataset.copy || "@tung_tungsahurrr";
+      try {
+        await copyText(handle);
+        showToast(`Đã sao chép ${handle}`);
+      } catch {
+        showToast("Không thể sao chép tự động");
       }
-      localStorage.setItem("rio_cached_views", String(dynamicViews));
+    });
+  }
+
+  const dockShareBtn = document.getElementById("dockShareBtn");
+  if (dockShareBtn) {
+    dockShareBtn.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "Tung $𝓪𝓱𝓾𝓻 | Admin Telegram",
+            text: "Xem trang cá nhân của Tung $𝓪𝓱𝓾𝓻",
+            url: CONFIG.PROFILE_URL
+          });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await copyText(CONFIG.PROFILE_URL);
+        showToast("Đã sao chép link trang cá nhân");
+      } catch {
+        showToast(CONFIG.PROFILE_URL);
+      }
+    });
+  }
+
+  /* =========================================================
+     6. BỘ ĐẾM LƯỢT XEM THEO IP + TRẠNG THÁI IP
+     ========================================================= */
+  const viewCountEl = document.getElementById("viewCount");
+  const ipStatusBtn = document.getElementById("ipStatusBtn");
+  const ipDrawer = document.getElementById("ipInfoDrawer");
+  const ipAddressText = document.getElementById("ipAddressText");
+  const ipCountStatus = document.getElementById("ipCountStatus");
+
+  let targetViews = CONFIG.BASE_VIEWS;
+  let viewsReady = false;
+  let introDone = Boolean(window.__RIO_INTRO_DONE__);
+  let countAnimated = false;
+
+  if (ipStatusBtn && ipDrawer) {
+    ipStatusBtn.addEventListener("click", () => {
+      const isHidden = ipDrawer.hasAttribute("hidden");
+      if (isHidden) {
+        ipDrawer.removeAttribute("hidden");
+        ipStatusBtn.setAttribute("aria-expanded", "true");
+      } else {
+        ipDrawer.setAttribute("hidden", "");
+        ipStatusBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function formatNumber(n) {
+    return Number(n).toLocaleString("en-US");
+  }
+
+  function animateViewsCount(finalValue) {
+    if (!viewCountEl || countAnimated) return;
+    countAnimated = true;
+
+    const startValue = Math.max(CONFIG.BASE_VIEWS - 180, finalValue - 180);
+    const duration = 1200;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(startValue + (finalValue - startValue) * eased);
+      viewCountEl.textContent = formatNumber(current);
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        viewCountEl.textContent = formatNumber(finalValue);
+      }
     }
-  } catch {
-    if (isNewIp) {
-      dynamicViews += 1;
-      countedIps.push(ip);
-      localStorage.setItem("rio_counted_ips", JSON.stringify(countedIps));
-      localStorage.setItem("rio_cached_views", String(dynamicViews));
+
+    requestAnimationFrame(step);
+  }
+
+  function tryRunViewAnimation() {
+    if (introDone && viewsReady) {
+      animateViewsCount(targetViews);
     }
   }
 
-  targetViews = BASE_VIEWS + dynamicViews;
-  viewsReady = true;
-
-  const masked = ip.includes(".")
-    ? ip.split(".").slice(0, 2).join(".") + ".***.***"
-    : "Đã xác thực";
-  currentIpStatus = isNewIp ? `IP ${masked} • +1 lượt mới` : `IP ${masked} • Đã ghi nhận`;
-
-  tryPlayViewAnimation();
-}
-initIpViewCounter();
-
-// ==========================================
-// 4. TOAST, COPY HANDLE, CHIA SẺ & XEM IP
-// ==========================================
-let toastTimer;
-function showToast(msg) {
-  const toast = document.getElementById("toast");
-  toast.textContent = msg;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
-}
-
-async function copyTelegramHandle() {
-  try {
-    await navigator.clipboard.writeText(TELEGRAM_HANDLE);
-    showToast(`Đã sao chép ${TELEGRAM_HANDLE}`);
-  } catch {
-    showToast(TELEGRAM_HANDLE);
-  }
-}
-
-document.getElementById("copy-handle-btn").addEventListener("click", copyTelegramHandle);
-document.getElementById("hotspot-copy-btn").addEventListener("click", copyTelegramHandle);
-
-document.getElementById("share-btn").addEventListener("click", async () => {
-  const url = window.location.href;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: "Tung $𝓪𝓱𝓾𝓻 • Official Profile", url });
-      return;
-    } catch {}
-  }
-  try {
-    await navigator.clipboard.writeText(url);
-    showToast("Đã sao chép liên kết trang");
-  } catch {
-    showToast(url);
-  }
-});
-
-document.getElementById("ip-info-btn").addEventListener("click", () => {
-  showToast(currentIpStatus);
-});
-
-// ==========================================
-// 5. TRÌNH PHÁT NHẠC CỔ ĐIỂN
-// ==========================================
-const audio = document.getElementById("bg-music");
-const playBtn = document.getElementById("play-btn");
-const playIcon = document.getElementById("play-icon");
-const muteBtn = document.getElementById("mute-btn");
-const muteIcon = document.getElementById("mute-icon");
-const seekBar = document.getElementById("seek-bar");
-const currentTimeEl = document.getElementById("current-time");
-const durationTimeEl = document.getElementById("duration-time");
-const soundBars = document.getElementById("sound-bars");
-
-function formatTime(sec) {
-  if (!isFinite(sec)) return "0:00";
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return `${m}:${s < 10 ? "0" : ""}${s}`;
-}
-
-audio.addEventListener("loadedmetadata", () => {
-  durationTimeEl.textContent = formatTime(audio.duration);
-});
-
-audio.addEventListener("timeupdate", () => {
-  if (!audio.duration) return;
-  seekBar.value = (audio.currentTime / audio.duration) * 100;
-  currentTimeEl.textContent = formatTime(audio.currentTime);
-});
-
-seekBar.addEventListener("input", () => {
-  if (!audio.duration) return;
-  audio.currentTime = (seekBar.value / 100) * audio.duration;
-});
-
-playBtn.addEventListener("click", async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      playIcon.className = "fa-solid fa-pause";
-      soundBars.classList.add("playing");
-    } catch {
-      showToast("Up thêm file music.mp3 lên repo để phát nhạc");
-    }
-  } else {
-    audio.pause();
-    playIcon.className = "fa-solid fa-play";
-    soundBars.classList.remove("playing");
-  }
-});
-
-muteBtn.addEventListener("click", () => {
-  audio.muted = !audio.muted;
-  muteIcon.className = audio.muted
-    ? "fa-solid fa-volume-xmark"
-    : "fa-solid fa-volume-high";
-});
-
-document.getElementById("prev-btn").addEventListener("click", () => {
-  audio.currentTime = 0;
-});
-
-document.getElementById("next-btn").addEventListener("click", () => {
-  if (audio.duration) {
-    audio.currentTime = Math.min(audio.duration - 1, audio.currentTime + 10);
-  }
-});
-
-// ==========================================
-// 6. HIỆU ỨNG TUYẾT / SAO RƠI NHẸ TRÊN NỀN ĐEN
-// ==========================================
-const canvas = document.getElementById("starfield-canvas");
-const ctx = canvas.getContext("2d");
-const stars = [];
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener("resize", resizeCanvas);
-
-for (let i = 0; i < 70; i++) {
-  stars.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    r: Math.random() * 1.55 + 0.35,
-    vy: Math.random() * 0.36 + 0.08,
-    vx: (Math.random() - 0.5) * 0.18,
-    alpha: Math.random() * 0.78 + 0.16,
+  window.addEventListener("profile:intro-done", () => {
+    introDone = true;
+    tryRunViewAnimation();
   });
-}
 
-function drawStars() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (const s of stars) {
-    s.y += s.vy;
-    s.x += s.vx;
-    if (s.y > canvas.height + 6) {
-      s.y = -6;
-      s.x = Math.random() * canvas.width;
+  async function syncUniqueIpViews() {
+    const cachedViews = parseInt(localStorage.getItem(CONFIG.STORAGE_VIEWS_KEY) || "0", 10);
+    let countedIps = [];
+    try {
+      const parsed = JSON.parse(localStorage.getItem(CONFIG.STORAGE_IPS_KEY) || "[]");
+      if (Array.isArray(parsed)) countedIps = parsed;
+    } catch {
+      countedIps = [];
     }
-    if (s.x < -6) s.x = canvas.width + 6;
-    if (s.x > canvas.width + 6) s.x = -6;
 
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-    ctx.fill();
+    let visitorIp = "";
+    try {
+      const ipRes = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+      if (ipRes.ok) {
+        const ipData = await ipRes.json();
+        visitorIp = ipData.ip || "";
+      }
+    } catch (_) {}
+
+    if (ipAddressText) {
+      ipAddressText.textContent = visitorIp || "Ẩn danh / Đã chặn";
+    }
+
+    const alreadyCounted = visitorIp ? countedIps.includes(visitorIp) : false;
+
+    try {
+      const url = alreadyCounted
+        ? `${CONFIG.COUNTER_ENDPOINT}/`
+        : `${CONFIG.COUNTER_ENDPOINT}/up`;
+
+      const res = await fetch(url, { cache: "no-store" });
+      if (!res.ok) throw new Error("CounterAPI error");
+      const data = await res.json();
+      const apiCount = typeof data.count === "number" ? data.count : 0;
+
+      targetViews = CONFIG.BASE_VIEWS + apiCount;
+      localStorage.setItem(CONFIG.STORAGE_VIEWS_KEY, String(targetViews));
+
+      if (visitorIp && !alreadyCounted) {
+        countedIps.push(visitorIp);
+        if (countedIps.length > 50) countedIps = countedIps.slice(-50);
+        localStorage.setItem(CONFIG.STORAGE_IPS_KEY, JSON.stringify(countedIps));
+      }
+
+      if (ipCountStatus) {
+        ipCountStatus.textContent = alreadyCounted
+          ? "IP này đã ghi nhận (chống F5)"
+          : "Đã ghi nhận lượt xem mới";
+      }
+    } catch (_) {
+      targetViews = cachedViews >= CONFIG.BASE_VIEWS ? cachedViews : CONFIG.BASE_VIEWS;
+      if (ipCountStatus) {
+        ipCountStatus.textContent = "Đang dùng bộ nhớ tạm";
+      }
+    } finally {
+      viewsReady = true;
+      tryRunViewAnimation();
+    }
   }
-  requestAnimationFrame(drawStars);
-}
-drawStars();
+
+  syncUniqueIpViews();
+
+  /* =========================================================
+     7. NHẠC NỀN WEB AUDIO API BEAT-REACTIVE
+     ========================================================= */
+  const audioEl = document.getElementById("bgMusic");
+  const musicPillBtn = document.getElementById("musicPillBtn");
+  const musicPillIcon = document.getElementById("musicPillIcon");
+  const musicTimeEl = document.getElementById("musicTime");
+  const dockMusicBtn = document.getElementById("dockMusicBtn");
+  const dockMusicIcon = document.getElementById("dockMusicIcon");
+  const eqBars = document.getElementById("eqBars");
+
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
+  let audioSourceConnected = false;
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "00:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function updateMusicTime() {
+    if (!audioEl || !musicTimeEl) return;
+    const cur = formatTime(audioEl.currentTime);
+    const dur = formatTime(audioEl.duration);
+    musicTimeEl.textContent = `${cur} / ${dur}`;
+  }
+
+  function updateMusicButtons(isPlaying) {
+    const icon = isPlaying ? "❚❚" : "▶";
+    if (musicPillIcon) musicPillIcon.textContent = icon;
+    if (dockMusicIcon) dockMusicIcon.textContent = icon;
+    if (eqBars) eqBars.classList.toggle("is-playing", isPlaying);
+  }
+
+  function setupAudioAnalyser() {
+    if (audioSourceConnected || !audioEl) return;
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+
+    try {
+      audioCtx = new AudioContextClass();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.82;
+
+      const source = audioCtx.createMediaElementSource(audioEl);
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      audioSourceConnected = true;
+    } catch (_) {
+      analyser = null;
+    }
+  }
+
+  async function toggleMusic() {
+    if (!audioEl) return;
+
+    if (audioEl.paused) {
+      setupAudioAnalyser();
+      if (audioCtx && audioCtx.state === "suspended") {
+        await audioCtx.resume().catch(() => {});
+      }
+      try {
+        await audioEl.play();
+        updateMusicButtons(true);
+      } catch (_) {
+        showToast("Chưa tìm thấy file music.mp3");
+      }
+    } else {
+      audioEl.pause();
+      updateMusicButtons(false);
+    }
+  }
+
+  if (musicPillBtn) musicPillBtn.addEventListener("click", toggleMusic);
+  if (dockMusicBtn) dockMusicBtn.addEventListener("click", toggleMusic);
+
+  if (audioEl) {
+    audioEl.addEventListener("loadedmetadata", updateMusicTime);
+    audioEl.addEventListener("timeupdate", updateMusicTime);
+    audioEl.addEventListener("ended", () => updateMusicButtons(false));
+    audioEl.addEventListener("pause", () => updateMusicButtons(false));
+    audioEl.addEventListener("play", () => updateMusicButtons(true));
+  }
+
+  // Vòng lặp đọc dải bass (~1.2% card, ~3.2% khung ảnh) + nhịp thở êm khi tắt nhạc
+  let smoothBass = 0;
+  function runBeatLoop(now) {
+    const rootStyle = document.documentElement.style;
+
+    if (audioEl && !audioEl.paused && analyser && freqData) {
+      analyser.getByteFrequencyData(freqData);
+      // Lấy trung bình 10 bin bass đầu tiên
+      let sum = 0;
+      const bassBins = 10;
+      for (let i = 0; i < bassBins; i++) {
+        sum += freqData[i];
+      }
+      const rawBass = sum / (bassBins * 255);
+      smoothBass += (rawBass - smoothBass) * 0.22;
+
+      const cardScale = 1 + smoothBass * 0.012;     // ~1.2%
+      const artScale = 1 + smoothBass * 0.032;      // ~3.2%
+      const glow = Math.min(1, smoothBass * 1.35);
+
+      rootStyle.setProperty("--beat-scale", cardScale.toFixed(4));
+      rootStyle.setProperty("--beat-art-scale", artScale.toFixed(4));
+      rootStyle.setProperty("--beat-glow", glow.toFixed(3));
+    } else {
+      // Nhịp thở rất êm khi tắt nhạc
+      const breath = (Math.sin(now * 0.0014) + 1) * 0.5; // 0 -> 1
+      const idleCard = 1 + breath * 0.003;
+      const idleArt = 1 + breath * 0.01;
+      const idleGlow = 0.14 + breath * 0.16;
+
+      rootStyle.setProperty("--beat-scale", idleCard.toFixed(4));
+      rootStyle.setProperty("--beat-art-scale", idleArt.toFixed(4));
+      rootStyle.setProperty("--beat-glow", idleGlow.toFixed(3));
+    }
+
+    requestAnimationFrame(runBeatLoop);
+  }
+  requestAnimationFrame(runBeatLoop);
+
+  /* =========================================================
+     8. MODAL BỘ SƯU TẬP 5 ẢNH
+     ========================================================= */
+  const galleryModal = document.getElementById("galleryModal");
+  const dockGalleryBtn = document.getElementById("dockGalleryBtn");
+  const galleryCloseBtn = document.getElementById("galleryCloseBtn");
+  const galleryPrevBtn = document.getElementById("galleryPrevBtn");
+  const galleryNextBtn = document.getElementById("galleryNextBtn");
+  const galleryMainImg = document.getElementById("galleryMainImg");
+  const galleryCounter = document.getElementById("galleryCounter");
+  const galleryThumbs = document.getElementById("galleryThumbs");
+
+  let galleryIndex = 0;
+
+  function renderGalleryThumbs() {
+    if (!galleryThumbs) return;
+    galleryThumbs.innerHTML = "";
+    CONFIG.GALLERY_IMAGES.forEach((src, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "gallery-thumb-btn";
+      btn.setAttribute("aria-label", `Xem ảnh ${idx + 1}`);
+      btn.innerHTML = `<img src="${src}" alt="Ảnh ${idx + 1}" data-fallback="${CONFIG.FALLBACK_IMG}">`;
+      btn.addEventListener("click", () => setGalleryIndex(idx));
+      galleryThumbs.appendChild(btn);
+    });
+    bindImageFallbacks(galleryThumbs);
+  }
+
+  function setGalleryIndex(idx) {
+    const total = CONFIG.GALLERY_IMAGES.length;
+    galleryIndex = (idx + total) % total;
+    if (galleryMainImg) {
+      galleryMainImg.src = CONFIG.GALLERY_IMAGES[galleryIndex];
+    }
+    if (galleryCounter) {
+      galleryCounter.textContent = `${galleryIndex + 1} / ${total}`;
+    }
+    if (galleryThumbs) {
+      galleryThumbs.querySelectorAll(".gallery-thumb-btn").forEach((el, i) => {
+        el.classList.toggle("is-active", i === galleryIndex);
+      });
+    }
+  }
+
+  function openGallery() {
+    if (!galleryModal) return;
+    galleryModal.removeAttribute("hidden");
+    setGalleryIndex(galleryIndex);
+  }
+
+  function closeGallery() {
+    if (!galleryModal) return;
+    galleryModal.setAttribute("hidden", "");
+  }
+
+  renderGalleryThumbs();
+
+  if (dockGalleryBtn) dockGalleryBtn.addEventListener("click", openGallery);
+  if (galleryCloseBtn) galleryCloseBtn.addEventListener("click", closeGallery);
+  if (galleryPrevBtn) galleryPrevBtn.addEventListener("click", () => setGalleryIndex(galleryIndex - 1));
+  if (galleryNextBtn) galleryNextBtn.addEventListener("click", () => setGalleryIndex(galleryIndex + 1));
+
+  document.querySelectorAll("[data-close-gallery]").forEach((el) => {
+    el.addEventListener("click", closeGallery);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!galleryModal || galleryModal.hasAttribute("hidden")) return;
+    if (e.key === "Escape") closeGallery();
+    if (e.key === "ArrowLeft") setGalleryIndex(galleryIndex - 1);
+    if (e.key === "ArrowRight") setGalleryIndex(galleryIndex + 1);
+  });
+
+  /* =========================================================
+     9. HẠT SÁNG NỀN BẠC NHẸ
+     ========================================================= */
+  const canvas = document.getElementById("particleCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(42, Math.max(22, Math.floor((width * height) / 28000)));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.4,
+        vx: (Math.random() - 0.5) * 0.18,
+        vy: -(Math.random() * 0.24 + 0.08),
+        a: Math.random() * 0.55 + 0.18
+      }));
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -8) {
+          p.y = height + 8;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -8) p.x = width + 8;
+        if (p.x > width + 8) p.x = -8;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(232, 238, 248, ${p.a})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawParticles);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+    requestAnimationFrame(drawParticles);
+  }
+})();
