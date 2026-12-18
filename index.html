@@ -61,12 +61,18 @@
       <!-- KHỐI 1: HERO PANEL -->
       <article class="card hero-card beat-card">
         <div class="hero-bg-wrap" aria-hidden="true">
-          <img
-            src="img5.jpg"
-            alt=""
-            class="hero-bg-img"
+          <video
+            src="img5.mp4"
+            class="hero-bg-img auto-loop-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            preload="auto"
+            poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
             data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
-          />
+          ></video>
           <div class="hero-bg-scrim"></div>
         </div>
 
@@ -80,12 +86,19 @@
 
             <div class="hero-avatar-wrap">
               <div class="avatar-ring">
-                <img
-                  src="img1.jpg"
-                  alt="Avatar Tung $𝓪𝓱𝓾𝓻"
-                  class="hero-avatar"
+                <video
+                  src="img1.mp4"
+                  class="hero-avatar auto-loop-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  disablepictureinpicture
+                  preload="auto"
+                  aria-label="Avatar Tung $𝓪𝓱𝓾𝓻"
+                  poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
                   data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
-                />
+                ></video>
               </div>
               <span class="online-dot" title="Đang hoạt động"></span>
             </div>
@@ -166,12 +179,19 @@
         <!-- Ô trái: Trích dẫn + Vào nhóm -->
         <article class="card silver-glass quote-card beat-card">
           <div class="quote-head">
-            <img
-              src="img2.jpg"
-              alt="Avatar nhỏ"
-              class="mini-avatar"
+            <video
+              src="img2.mp4"
+              class="mini-avatar auto-loop-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              disablepictureinpicture
+              preload="auto"
+              aria-label="Avatar nhỏ"
+              poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
               data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
-            />
+            ></video>
             <span class="mini-tag">RIO • VIP</span>
           </div>
 
@@ -190,15 +210,22 @@
           </a>
         </article>
 
-        <!-- Ô phải: Khung ảnh nghệ thuật theo nhịp beat + điều khiển nhạc -->
+        <!-- Ô phải: Khung video nghệ thuật theo nhịp beat + điều khiển nhạc -->
         <article class="card silver-glass music-card beat-card">
           <div class="art-frame">
-            <img
-              src="img3.jpg"
-              alt="Ảnh nghệ thuật"
-              class="beat-art-img"
+            <video
+              src="img3.mp4"
+              class="beat-art-img auto-loop-video"
+              autoplay
+              loop
+              muted
+              playsinline
+              disablepictureinpicture
+              preload="auto"
+              aria-label="Video nghệ thuật"
+              poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
               data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
-            />
+            ></video>
             <div class="art-vignette"></div>
             <div class="eq-bars" id="eqBars" aria-hidden="true">
               <span></span><span></span><span></span><span></span>
@@ -226,12 +253,19 @@
         </div>
 
         <div class="banner-thumb-wrap">
-          <img
-            src="img4.jpg"
-            alt="Cộng Đồng Vip"
-            class="banner-thumb"
+          <video
+            src="img4.mp4"
+            class="banner-thumb auto-loop-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            preload="auto"
+            aria-label="Cộng Đồng Vip"
+            poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
             data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
-          />
+          ></video>
         </div>
       </a>
 
@@ -276,7 +310,7 @@
         </svg>
       </button>
 
-      <button id="dockGalleryBtn" type="button" class="dock-btn dock-btn-plus" title="Bộ sưu tập 5 ảnh" aria-label="Mở bộ sưu tập 5 ảnh">
+      <button id="dockGalleryBtn" type="button" class="dock-btn dock-btn-plus" title="Bộ sưu tập 5 video" aria-label="Mở bộ sưu tập 5 video">
         +
       </button>
 
@@ -299,8 +333,8 @@
     </div>
   </nav>
 
-  <!-- MODAL BỘ SƯU TẬP 5 ẢNH -->
-  <div id="galleryModal" class="gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Bộ sưu tập ảnh">
+  <!-- MODAL BỘ SƯU TẬP 5 VIDEO -->
+  <div id="galleryModal" class="gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Bộ sưu tập video">
     <div class="gallery-backdrop" data-close-gallery></div>
     <div class="gallery-sheet">
       <div class="gallery-header">
@@ -312,16 +346,27 @@
       </div>
 
       <div class="gallery-stage">
-        <button id="galleryPrevBtn" type="button" class="gallery-nav" aria-label="Ảnh trước">‹</button>
+        <button id="galleryPrevBtn" type="button" class="gallery-nav" aria-label="Video trước">‹</button>
         <div class="gallery-image-box">
+          <video
+            id="galleryMainVideo"
+            src="img1.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            disablepictureinpicture
+            preload="auto"
+            poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+          ></video>
           <img
-            id="galleryMainImg"
-            src="img1.jpg"
-            alt="Ảnh bộ sưu tập"
-            data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+            id="galleryFallbackImg"
+            src="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+            alt="Ảnh dự phòng"
+            hidden
           />
         </div>
-        <button id="galleryNextBtn" type="button" class="gallery-nav" aria-label="Ảnh sau">›</button>
+        <button id="galleryNextBtn" type="button" class="gallery-nav" aria-label="Video sau">›</button>
       </div>
 
       <div class="gallery-thumbs" id="galleryThumbs"></div>
