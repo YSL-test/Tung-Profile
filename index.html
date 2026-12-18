@@ -2,270 +2,339 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tung $𝓪𝓱𝓾𝓻 • Admin | Telegram</title>
-  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻. Tham gia Cộng Đồng Vip trên Telegram." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#06070a" />
+  <title>Tung $𝓪𝓱𝓾𝓻 | Admin Telegram</title>
+  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻 — Admin | Telegram. Kết nối Cộng Đồng Vip và TikTok." />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 • Cộng Đồng Vip" />
-  <meta property="og:description" content="Admin | Telegram — Tham gia nhóm chính thức ngay." />
+  <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 — Admin | Telegram" />
+  <meta property="og:description" content="Hồ sơ cá nhân & Cộng Đồng Vip Telegram." />
+  <meta property="og:url" content="https://long2010-dotcom.github.io/RioProfile/" />
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800" />
-  <meta property="og:type" content="website" />
 
-  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="intro.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="intro-active">
-  <!-- INTRO VIDEO (Dùng chung intro.css & intro.js hiện có) -->
-  <div class="intro-overlay" id="intro-overlay">
-    <div class="intro-video-stage">
-      <video
-        id="intro-video"
-        class="intro-video"
-        autoplay
-        muted
-        playsinline
-        webkit-playsinline
-        preload="auto"
-      >
-        <source src="intro.mp4" type="video/mp4" />
-      </video>
+  <!-- Nền hạt sáng & màu loang động -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aura aura-1"></div>
+    <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Màn hình Intro Video -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-label="Intro video">
+    <div class="intro-stage">
+      <div class="intro-video-mask">
+        <video
+          id="introVideo"
+          src="intro.mp4"
+          autoplay
+          muted
+          playsinline
+          preload="auto"
+        ></video>
+      </div>
     </div>
 
     <div class="intro-controls">
-      <button class="intro-ctrl-btn" id="intro-sound" type="button">
-        <i class="fa-solid fa-volume-xmark"></i> Bật tiếng
+      <button id="introSoundBtn" class="intro-btn" type="button" aria-label="Bật hoặc tắt tiếng intro">
+        <span class="intro-sound-icon">🔇</span>
+        <span id="introSoundLabel">Bật tiếng</span>
       </button>
-      <button class="intro-ctrl-btn" id="intro-skip" type="button">
+      <button id="introSkipBtn" class="intro-btn intro-btn-skip" type="button">
         Bỏ qua ›
       </button>
     </div>
   </div>
 
-  <!-- Nền đổi màu loang xen kẽ & ánh sáng phản ứng theo nhịp beat -->
-  <div class="ambient-mesh" aria-hidden="true">
-    <div class="mesh-blob blob-a"></div>
-    <div class="mesh-blob blob-b"></div>
-    <div class="mesh-blob blob-c"></div>
-  </div>
-  <canvas id="dust-canvas"></canvas>
+  <!-- Nội dung chính -->
+  <main class="page-shell">
+    <section class="bento-stack">
 
-  <!-- Khung Bento chính kiểu Obsidian & Silver -->
-  <main class="bento-shell beat-react" id="bento-shell">
-    <!-- KHỐI 1: ĐẦU TRANG NỀN ĐEN + AVATAR GIỮA + 2 CHỈ SỐ -->
-    <header class="hero-panel fade-up" style="--delay: 0.06s">
-      <!-- Ảnh 5 làm nền mờ nghệ thuật -->
-      <img
-        src="img5.jpg"
-        alt=""
-        class="hero-bg-photo"
-        data-fallback="cover"
-        referrerpolicy="no-referrer"
-      />
-      <div class="hero-bg-overlay"></div>
-
-      <!-- Thanh nhỏ trên cùng -->
-      <div class="hero-top-bar">
-        <button class="circle-mini-btn" id="ip-status-btn" type="button" title="Xem trạng thái IP" aria-label="Thông tin IP">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <span class="live-clock-chip" id="live-clock">00:00</span>
-      </div>
-
-      <!-- Hàng 3 cột: Lượt xem | Avatar (Ảnh 1) | Năm hoạt động -->
-      <div class="hero-identity-row">
-        <div class="hero-stat">
-          <span class="hero-stat-num" id="view-count">8.203</span>
-          <span class="hero-stat-label">lượt xem</span>
-        </div>
-
-        <button class="avatar-orbit beat-avatar" id="open-avatar-btn" type="button" aria-label="Xem ảnh đại diện">
+      <!-- KHỐI 1: HERO PANEL -->
+      <article class="card hero-card beat-card">
+        <div class="hero-bg-wrap" aria-hidden="true">
           <img
-            src="img1.jpg"
-            alt="Tung $𝓪𝓱𝓾𝓻"
-            class="avatar-photo"
-            data-fallback="avatar"
-            referrerpolicy="no-referrer"
+            src="img5.jpg"
+            alt=""
+            class="hero-bg-img"
+            data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
           />
-          <span class="online-indicator" title="Đang hoạt động"></span>
-        </button>
-
-        <div class="hero-stat">
-          <span class="hero-stat-num">2026</span>
-          <span class="hero-stat-label">hoạt động</span>
-        </div>
-      </div>
-
-      <!-- Tên & vai trò -->
-      <div class="hero-text-center">
-        <h1 class="profile-name">
-          <span>Tung $𝓪𝓱𝓾𝓻</span>
-          <i class="fa-solid fa-circle-check verified-tick"></i>
-        </h1>
-        <p class="profile-role">Admin | Telegram</p>
-      </div>
-
-      <!-- 2 Nút Pill giống mẫu: Tham gia nhóm & Liên hệ -->
-      <div class="hero-pill-actions">
-        <a
-          href="https://t.me/lienminhokmod"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="dark-pill-btn"
-        >
-          <i class="fa-brands fa-telegram"></i>
-          <span>Tham gia</span>
-        </a>
-
-        <button class="dark-pill-btn" id="copy-handle-btn" type="button">
-          <i class="fa-solid fa-sparkles"></i>
-          <span>@tung_tungsahurrr</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- KHỐI 2: LƯỚI BENTO 2 CỘT NỀN KÍNH BẠC -->
-    <section class="bento-two-col fade-up" style="--delay: 0.18s">
-      <!-- Ô trái: Ảnh 2 + trích dẫn + nút đen bo tròn -->
-      <article class="silver-card bio-card">
-        <button class="mini-avatar-wrap" type="button" data-gallery-index="1" aria-label="Xem ảnh 2">
-          <img
-            src="img2.jpg"
-            alt="Tung $𝓪𝓱𝓾𝓻"
-            data-fallback="avatar"
-            referrerpolicy="no-referrer"
-          />
-        </button>
-
-        <div class="mini-card-name">
-          <span>Tung $𝓪𝓱𝓾𝓻</span>
-          <i class="fa-solid fa-circle-check"></i>
+          <div class="hero-bg-scrim"></div>
         </div>
 
-        <p class="mini-card-quote">
-          Ít ồn ào, nhiều giá trị. Không gian kết nối trực tiếp cùng Admin.
-        </p>
+        <div class="hero-content">
+          <!-- Hàng 3 cột: Lượt xem | Avatar | 2026 hoạt động -->
+          <div class="hero-top-grid">
+            <div class="hero-stat">
+              <span class="stat-value" id="viewCount">8,203</span>
+              <span class="stat-label">Lượt xem</span>
+            </div>
 
-        <a
-          href="https://t.me/lienminhokmod"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="solid-dark-btn"
-        >
-          Vào nhóm
-        </a>
+            <div class="hero-avatar-wrap">
+              <div class="avatar-ring">
+                <img
+                  src="img1.jpg"
+                  alt="Avatar Tung $𝓪𝓱𝓾𝓻"
+                  class="hero-avatar"
+                  data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+                />
+              </div>
+              <span class="online-dot" title="Đang hoạt động"></span>
+            </div>
+
+            <div class="hero-stat">
+              <span class="stat-value">2026</span>
+              <span class="stat-label">Hoạt động</span>
+            </div>
+          </div>
+
+          <!-- Tên & Vai trò -->
+          <div class="hero-identity">
+            <h1 class="display-name">
+              <span>Tung $𝓪𝓱𝓾𝓻</span>
+              <span class="verified-badge" title="Đã xác minh" aria-label="Đã xác minh">✓</span>
+            </h1>
+            <p class="role-text">Admin | Telegram</p>
+          </div>
+
+          <!-- 2 Nút Pill chính -->
+          <div class="hero-actions">
+            <a
+              href="https://t.me/lienminhokmod"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="pill-btn pill-silver"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.5 3.3c.9.7 2.2.2 2.4-.9l1.2-14.7zM9.6 14.3l7.8-6.8-5.9 8.1-.4 2.8-1.3-4.1z"/>
+              </svg>
+              <span>Tham gia nhóm</span>
+            </a>
+
+            <button
+              id="copyTelegramBtn"
+              type="button"
+              class="pill-btn pill-obsidian"
+              data-copy="@tung_tungsahurrr"
+            >
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>@tung_tungsahurrr</span>
+            </button>
+          </div>
+
+          <!-- Thanh đồng hồ VN + trạng thái IP -->
+          <div class="hero-meta-bar">
+            <div class="meta-chip" title="Giờ Việt Nam (GMT+7)">
+              <span class="meta-dot"></span>
+              <span id="vnClock">--:--:--</span>
+              <span class="meta-sub">VN</span>
+            </div>
+
+            <button id="ipStatusBtn" type="button" class="meta-chip meta-chip-btn" aria-expanded="false">
+              <span class="ip-indicator" id="ipDot"></span>
+              <span id="ipBtnLabel">Trạng thái IP</span>
+            </button>
+          </div>
+
+          <!-- Khung hiển thị chi tiết IP khi bấm -->
+          <div id="ipInfoDrawer" class="ip-drawer" hidden>
+            <div class="ip-drawer-row">
+              <span>IP hiện tại</span>
+              <strong id="ipAddressText">Đang kiểm tra...</strong>
+            </div>
+            <div class="ip-drawer-row">
+              <span>Bộ đếm IP</span>
+              <strong id="ipCountStatus">Đang đồng bộ...</strong>
+            </div>
+          </div>
+        </div>
       </article>
 
-      <!-- Ô phải: Ảnh 3 nảy nhẹ theo nhịp beat + nút điều khiển nhạc -->
-      <article class="silver-card visual-card">
-        <button class="visual-art-frame beat-art" type="button" data-gallery-index="2" aria-label="Xem ảnh 3">
-          <img
-            src="img3.jpg"
-            alt="Visual Art"
-            data-fallback="avatar"
-            referrerpolicy="no-referrer"
-          />
-        </button>
+      <!-- KHỐI 2: BENTO 2 Ô KÍNH BẠC -->
+      <div class="bento-two-col">
+        <!-- Ô trái: Trích dẫn + Vào nhóm -->
+        <article class="card silver-glass quote-card beat-card">
+          <div class="quote-head">
+            <img
+              src="img2.jpg"
+              alt="Avatar nhỏ"
+              class="mini-avatar"
+              data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+            />
+            <span class="mini-tag">RIO • VIP</span>
+          </div>
 
-        <button class="music-time-pill" id="music-pill-btn" type="button" title="Phát hoặc tạm dừng nhạc">
-          <i class="fa-solid fa-play" id="pill-play-icon"></i>
-          <span id="music-timer">00:00</span>
-        </button>
-      </article>
-    </section>
+          <p class="quote-text">
+            “Ít nói, làm gọn — giữ chất riêng trong từng nhịp kết nối.”
+          </p>
 
-    <!-- KHỐI 3: THẺ NGANG CỘNG ĐỒNG VIP + ẢNH 4 -->
-    <a
-      href="https://t.me/lienminhokmod"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="silver-card vip-banner fade-up"
-      style="--delay: 0.3s"
-    >
-      <div class="vip-left">
-        <span class="vip-kicker">
-          <i class="fa-solid fa-sparkles"></i> Cộng Đồng Vip
-        </span>
-        <h2 class="vip-heading">Mở khóa đặc quyền &amp; cập nhật sớm nhất</h2>
-        <span class="vip-sub">Nhấn để vào t.me/lienminhokmod →</span>
+          <a
+            href="https://t.me/lienminhokmod"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="black-pill-btn"
+          >
+            <span>Vào nhóm</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <!-- Ô phải: Khung ảnh nghệ thuật theo nhịp beat + điều khiển nhạc -->
+        <article class="card silver-glass music-card beat-card">
+          <div class="art-frame">
+            <img
+              src="img3.jpg"
+              alt="Ảnh nghệ thuật"
+              class="beat-art-img"
+              data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+            />
+            <div class="art-vignette"></div>
+            <div class="eq-bars" id="eqBars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <button id="musicPillBtn" type="button" class="music-pill-btn" aria-label="Phát hoặc dừng nhạc nền">
+            <span class="music-pill-icon" id="musicPillIcon">▶</span>
+            <span class="music-time" id="musicTime">00:00 / 00:00</span>
+          </button>
+        </article>
       </div>
 
-      <div class="vip-right">
-        <div class="vip-photo-frame beat-art">
+      <!-- KHỐI 3: BANNER NGANG CỘNG ĐỒNG VIP -->
+      <a
+        href="https://t.me/lienminhokmod"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card silver-glass banner-card beat-card"
+      >
+        <div class="banner-text">
+          <span class="banner-eyebrow">TELEGRAM CHANNEL</span>
+          <h2 class="banner-title">Cộng Đồng Vip</h2>
+          <p class="banner-sub">t.me/lienminhokmod • Kết nối & cập nhật nhanh</p>
+        </div>
+
+        <div class="banner-thumb-wrap">
           <img
             src="img4.jpg"
             alt="Cộng Đồng Vip"
-            data-fallback="avatar"
-            referrerpolicy="no-referrer"
+            class="banner-thumb"
+            data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
           />
         </div>
-      </div>
-    </a>
+      </a>
 
-    <!-- KHỐI 4: THANH DOCK 4 NÚT TRÒN ĐEN BÓNG Ở DƯỚI -->
-    <nav class="bottom-dock fade-up" style="--delay: 0.4s" aria-label="Tiện ích nhanh">
-      <button class="dock-btn" id="theme-cycle-btn" type="button" title="Đổi tông màu loang ngay">
-        <i class="fa-solid fa-star"></i>
-      </button>
+      <!-- KHỐI 4: THẺ TIKTOK NGANG -->
+      <a
+        href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card obsidian-card tiktok-card beat-card"
+      >
+        <div class="tiktok-left">
+          <div class="tiktok-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <div class="tiktok-meta">
+            <span class="tiktok-title">TikTok</span>
+            <span class="tiktok-handle">@vevewhefsxw_alo</span>
+          </div>
+        </div>
+        <span class="tiktok-arrow" aria-hidden="true">↗</span>
+      </a>
 
-      <button class="dock-btn" id="dock-share-btn" type="button" title="Chia sẻ liên kết">
-        <i class="fa-solid fa-envelope"></i>
-      </button>
-
-      <button class="dock-btn" id="gallery-btn" type="button" title="Xem bộ sưu tập 5 ảnh">
-        <i class="fa-solid fa-plus"></i>
-      </button>
-
-      <button class="dock-btn" id="dock-play-btn" type="button" title="Phát / Dừng nhạc nền">
-        <i class="fa-solid fa-play" id="dock-play-icon"></i>
-      </button>
-    </nav>
-
-    <audio id="bg-music" loop preload="metadata" crossorigin="anonymous">
-      <source src="music.mp3" type="audio/mpeg" />
-    </audio>
+    </section>
   </main>
 
-  <!-- Cửa sổ xem Bộ sưu tập 5 ảnh (img1 -> img5) -->
-  <div class="gallery-modal" id="gallery-modal">
-    <div class="gallery-box">
-      <div class="gallery-head">
-        <span>Bộ sưu tập • 5 ảnh</span>
-        <button class="gallery-close" id="gallery-close" type="button" aria-label="Đóng">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- KHỐI 5: THANH DOCK DƯỚI CÙNG -->
+  <nav class="dock-wrap" aria-label="Thanh công cụ nhanh">
+    <div class="dock-bar">
+      <button id="dockThemeBtn" type="button" class="dock-btn" title="Đổi màu loang" aria-label="Đổi màu loang">
+        ★
+      </button>
+
+      <button id="dockShareBtn" type="button" class="dock-btn" title="Chia sẻ liên kết" aria-label="Chia sẻ liên kết">
+        <svg class="icon-dock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="18" cy="5" r="3" />
+          <circle cx="6" cy="12" r="3" />
+          <circle cx="18" cy="19" r="3" />
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+        </svg>
+      </button>
+
+      <button id="dockGalleryBtn" type="button" class="dock-btn dock-btn-plus" title="Bộ sưu tập 5 ảnh" aria-label="Mở bộ sưu tập 5 ảnh">
+        +
+      </button>
+
+      <a
+        href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="dock-btn"
+        title="TikTok @vevewhefsxw_alo"
+        aria-label="Mở TikTok"
+      >
+        <svg class="icon-dock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+        </svg>
+      </a>
+
+      <button id="dockMusicBtn" type="button" class="dock-btn" title="Phát / Dừng nhạc nền" aria-label="Phát hoặc dừng nhạc nền">
+        <span id="dockMusicIcon">▶</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MODAL BỘ SƯU TẬP 5 ẢNH -->
+  <div id="galleryModal" class="gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Bộ sưu tập ảnh">
+    <div class="gallery-backdrop" data-close-gallery></div>
+    <div class="gallery-sheet">
+      <div class="gallery-header">
+        <div>
+          <h3 class="gallery-title">Bộ sưu tập</h3>
+          <span class="gallery-counter" id="galleryCounter">1 / 5</span>
+        </div>
+        <button id="galleryCloseBtn" type="button" class="gallery-close" aria-label="Đóng bộ sưu tập">✕</button>
       </div>
 
       <div class="gallery-stage">
-        <button class="gallery-nav prev" id="gal-prev" type="button" aria-label="Ảnh trước">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <img id="gal-main-img" src="img1.jpg" alt="Gallery" referrerpolicy="no-referrer" />
-        <button class="gallery-nav next" id="gal-next" type="button" aria-label="Ảnh tiếp theo">
-          <i class="fa-solid fa-chevron-right"></i>
-        </button>
+        <button id="galleryPrevBtn" type="button" class="gallery-nav" aria-label="Ảnh trước">‹</button>
+        <div class="gallery-image-box">
+          <img
+            id="galleryMainImg"
+            src="img1.jpg"
+            alt="Ảnh bộ sưu tập"
+            data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+          />
+        </div>
+        <button id="galleryNextBtn" type="button" class="gallery-nav" aria-label="Ảnh sau">›</button>
       </div>
 
-      <div class="gallery-thumbs" id="gallery-thumbs">
-        <button type="button" class="thumb-item active" data-idx="0"><img src="img1.jpg" alt="Ảnh 1" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
-        <button type="button" class="thumb-item" data-idx="1"><img src="img2.jpg" alt="Ảnh 2" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
-        <button type="button" class="thumb-item" data-idx="2"><img src="img3.jpg" alt="Ảnh 3" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
-        <button type="button" class="thumb-item" data-idx="3"><img src="img4.jpg" alt="Ảnh 4" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
-        <button type="button" class="thumb-item" data-idx="4"><img src="img5.jpg" alt="Ảnh 5" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
-      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
     </div>
   </div>
 
-  <!-- Toast thông báo -->
-  <div class="toast" id="toast"></div>
+  <!-- Thông báo Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js"></script>
+  <!-- Nhạc nền -->
+  <audio id="bgMusic" src="music.mp3" loop preload="metadata" crossorigin="anonymous"></audio>
+
   <script src="intro.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
