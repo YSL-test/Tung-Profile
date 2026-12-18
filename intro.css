@@ -1,22 +1,23 @@
-/* Tạm dừng hiệu ứng trang chính khi intro đang phát */
+/* =========================================
+   MÀN HÌNH PHỦ INTRO VIDEO NỀN ĐEN HÒA VIỀN
+   ========================================= */
+
 body.intro-active {
   overflow: hidden;
 }
 
-body.intro-active .fade-up {
-  animation-play-state: paused;
-}
-
-/* Màn hình phủ Intro */
 .intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #040102;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.65s ease;
 }
 
 .intro-overlay.is-hidden {
@@ -25,56 +26,92 @@ body.intro-active .fade-up {
   pointer-events: none;
 }
 
-/* Khung video vuông hòa mượt vào nền đen */
-.intro-video-stage {
-  width: min(560px, 96vw);
-  max-height: 92vh;
-  aspect-ratio: 1 / 1;
-  display: grid;
-  place-items: center;
+.intro-stage {
   position: relative;
-  -webkit-mask-image: radial-gradient(circle, #000 62%, transparent 98%);
-  mask-image: radial-gradient(circle, #000 62%, transparent 98%);
-}
-
-.intro-video {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  background: transparent;
-}
-
-/* Cụm nút bật tiếng & bỏ qua góc phải dưới */
-.intro-controls {
-  position: absolute;
-  right: 18px;
-  bottom: 22px;
-  z-index: 10;
+  width: min(92vw, 520px);
+  aspect-ratio: 9 / 16;
+  max-height: 82vh;
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
 }
 
-.intro-ctrl-btn {
+.intro-video-mask {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Hòa viền mượt vào nền đen tuyệt đối */
+  -webkit-mask-image: radial-gradient(
+    ellipse 74% 72% at 50% 50%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 74% 72% at 50% 50%,
+    #000 54%,
+    rgba(0, 0, 0, 0.65) 74%,
+    transparent 100%
+  );
+}
+
+.intro-video-mask video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  display: block;
+}
+
+.intro-controls {
+  position: fixed;
+  bottom: max(26px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10001;
+}
+
+.intro-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
+  gap: 7px;
+  padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.75);
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 500;
+  background: rgba(18, 20, 26, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f1f3f8;
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.intro-ctrl-btn:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.14);
+.intro-btn:hover {
+  background: rgba(34, 38, 48, 0.88);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.intro-btn:active {
+  transform: scale(0.96);
+}
+
+.intro-btn-skip {
+  background: linear-gradient(135deg, rgba(235, 240, 248, 0.94), rgba(188, 196, 210, 0.9));
+  color: #090a0e;
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.intro-btn-skip:hover {
+  background: linear-gradient(135deg, #ffffff, #cfd6e3);
 }
