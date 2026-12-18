@@ -1,48 +1,54 @@
 // ==========================================
-// 1. AVATAR VIDEO KIỂU TELEGRAM + DỰ PHÒNG ẢNH
+// 1. VIDEO BÌA + AVATAR TÍCH HỢP (cover.mp4)
 // ==========================================
 const DRIVE_ID = "1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp";
-const avatarVideo = document.getElementById("avatar-video");
-const avatarFallback = document.getElementById("avatar-fallback");
-const lightbox = document.getElementById("avatar-lightbox");
+const TELEGRAM_HANDLE = "@tung_tungsahurrr";
+
+const coverVideo = document.getElementById("cover-video");
+const coverFallback = document.getElementById("cover-fallback");
+const lightbox = document.getElementById("media-lightbox");
 const lightboxVideo = document.getElementById("lightbox-video");
 const lightboxFallback = document.getElementById("lightbox-fallback");
 const lightboxMuteBtn = document.getElementById("lightbox-mute");
 
-let hasVideoAvatar = true;
+let hasCoverVideo = true;
 
-function switchAvatarToImage() {
-  hasVideoAvatar = false;
-  avatarVideo.classList.add("is-hidden");
-  avatarFallback.classList.remove("is-hidden");
+function switchCoverToImage() {
+  hasCoverVideo = false;
+  coverVideo.classList.add("is-hidden");
+  coverFallback.classList.remove("is-hidden");
   lightboxVideo.classList.add("is-hidden");
   lightboxFallback.classList.remove("is-hidden");
   lightboxMuteBtn.classList.add("is-hidden");
 }
 
-const videoSource = avatarVideo.querySelector("source");
-videoSource.addEventListener("error", switchAvatarToImage);
-avatarVideo.addEventListener("error", switchAvatarToImage);
+// Nếu chưa up file cover.mp4 thì tự chuyển sang ảnh tĩnh dự phòng
+const coverSource = coverVideo.querySelector("source");
+coverSource.addEventListener("error", switchCoverToImage);
+coverVideo.addEventListener("error", switchCoverToImage);
 
-let imgFallbackStep = 0;
-function handleImageFallback(imgEl) {
+function attachImageFallback(imgEl) {
+  let step = 0;
   imgEl.addEventListener("error", () => {
-    imgFallbackStep += 1;
-    if (imgFallbackStep <= 2) {
+    step += 1;
+    if (step === 1) {
+      imgEl.src = `https://lh3.googleusercontent.com/d/${DRIVE_ID}=s800`;
+    } else if (step === 2) {
       imgEl.src = `https://drive.google.com/thumbnail?id=${DRIVE_ID}&sz=w800`;
     } else {
       imgEl.src =
-        "https://ui-avatars.com/api/?name=Tung+Sahur&background=12131a&color=ffffff&size=256&bold=true";
+        "https://ui-avatars.com/api/?name=Tung+Sahur&background=0b0c10&color=ffffff&size=512&bold=true";
     }
   });
 }
-handleImageFallback(avatarFallback);
-handleImageFallback(lightboxFallback);
+attachImageFallback(coverFallback);
+attachImageFallback(lightboxFallback);
 
-document.getElementById("avatar-trigger").addEventListener("click", () => {
+// Mở phóng to khi nhấn vào vòng tròn avatar trên video
+document.getElementById("cover-zoom-btn").addEventListener("click", () => {
   lightbox.classList.add("open");
-  if (hasVideoAvatar) {
-    lightboxVideo.currentTime = avatarVideo.currentTime || 0;
+  if (hasCoverVideo) {
+    lightboxVideo.currentTime = coverVideo.currentTime || 0;
     lightboxVideo.play().catch(() => {});
   }
 });
@@ -67,7 +73,7 @@ lightboxMuteBtn.addEventListener("click", () => {
 });
 
 // ==========================================
-// 2. ĐỒNG HỒ GỌN GIỜ VIỆT NAM
+// 2. ĐỒNG HỒ GIỜ VIỆT NAM
 // ==========================================
 function updateClock() {
   const now = new Date();
@@ -111,7 +117,7 @@ function tryPlayViewAnimation() {
 window.addEventListener("profile:intro-done", () => {
   introFinished = true;
   tryPlayViewAnimation();
-  if (hasVideoAvatar) avatarVideo.play().catch(() => {});
+  if (hasCoverVideo) coverVideo.play().catch(() => {});
 });
 
 async function initIpViewCounter() {
@@ -175,14 +181,17 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
 }
 
-document.getElementById("copy-handle-btn").addEventListener("click", async () => {
+async function copyTelegramHandle() {
   try {
-    await navigator.clipboard.writeText("@Rioysl");
-    showToast("Đã sao chép @Rioysl");
+    await navigator.clipboard.writeText(TELEGRAM_HANDLE);
+    showToast(`Đã sao chép ${TELEGRAM_HANDLE}`);
   } catch {
-    showToast("@Rioysl");
+    showToast(TELEGRAM_HANDLE);
   }
-});
+}
+
+document.getElementById("copy-handle-btn").addEventListener("click", copyTelegramHandle);
+document.getElementById("hotspot-copy-btn").addEventListener("click", copyTelegramHandle);
 
 document.getElementById("share-btn").addEventListener("click", async () => {
   const url = window.location.href;
@@ -273,7 +282,7 @@ document.getElementById("next-btn").addEventListener("click", () => {
 });
 
 // ==========================================
-// 6. HIỆU ỨNG SAO RƠI NHẸ TRÊN NỀN ĐEN
+// 6. HIỆU ỨNG TUYẾT / SAO RƠI NHẸ TRÊN NỀN ĐEN
 // ==========================================
 const canvas = document.getElementById("starfield-canvas");
 const ctx = canvas.getContext("2d");
@@ -286,14 +295,14 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < 70; i++) {
   stars.push({
     x: Math.random() * canvas.width,
     y: Math.random() * canvas.height,
-    r: Math.random() * 1.45 + 0.35,
-    vy: Math.random() * 0.32 + 0.08,
-    vx: (Math.random() - 0.5) * 0.14,
-    alpha: Math.random() * 0.75 + 0.18,
+    r: Math.random() * 1.55 + 0.35,
+    vy: Math.random() * 0.36 + 0.08,
+    vx: (Math.random() - 0.5) * 0.18,
+    alpha: Math.random() * 0.78 + 0.16,
   });
 }
 
