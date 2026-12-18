@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tung $𝓪𝓱𝓾𝓻 • @Rioysl</title>
-  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻. Tham gia nhóm Telegram." />
+  <title>Tung $𝓪𝓱𝓾𝓻 • @tung_tungsahurrr</title>
+  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻 (@tung_tungsahurrr). Tham gia nhóm Telegram." />
 
-  <!-- Open Graph (Hiển thị đẹp khi chia sẻ link) -->
+  <!-- Open Graph -->
   <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 • Official Profile" />
   <meta property="og:description" content="Official Profile & Telegram Community — Tung $𝓪𝓱𝓾𝓻." />
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800" />
@@ -15,7 +15,7 @@
   <!-- Google Fonts & Font Awesome -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <link rel="stylesheet" href="style.css" />
@@ -48,18 +48,53 @@
     </div>
   </div>
 
-  <!-- Nền sao rơi cổ điển trên đen tuyền -->
+  <!-- Nền sao rơi & sương bạc tối giản -->
   <canvas id="starfield-canvas"></canvas>
   <div class="vignette-layer"></div>
 
   <main class="stack-wrapper">
-    <!-- THẺ 1: PROFILE CHÍNH + VIDEO AVATAR KIỂU TELEGRAM -->
-    <section class="glass-card profile-card fade-up" style="--delay: 0.08s">
-      <div class="card-bg-layer profile-backdrop"></div>
+    <!-- THẺ 1: ẢNH BÌA VIỀN BẠC + AVATAR ĐÈ GÓC TRÁI + THẺ TELEGRAM -->
+    <section class="glass-card hero-card fade-up" style="--delay: 0.08s">
+      <!-- Khu vực Ảnh bìa (Cover) -->
+      <div class="cover-shell">
+        <span class="ornate-star cover-star-top" aria-hidden="true">✦</span>
 
-      <div class="profile-row">
-        <button class="avatar-trigger" id="avatar-trigger" type="button" aria-label="Xem phóng to avatar">
-          <div class="avatar-ring">
+        <div class="cover-frame">
+          <img
+            id="cover-img"
+            class="cover-media"
+            src="cover.jpg"
+            alt="Ảnh bìa Tung $𝓪𝓱𝓾𝓻"
+          />
+
+          <!-- Dải lụa bạc mờ phủ nhẹ hòa phong cách cổ điển -->
+          <svg class="cover-ribbons" viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="silverRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.02)" />
+                <stop offset="45%" stop-color="rgba(255,255,255,0.38)" />
+                <stop offset="75%" stop-color="rgba(220,226,240,0.52)" />
+                <stop offset="100%" stop-color="rgba(255,255,255,0.08)" />
+              </linearGradient>
+            </defs>
+            <path d="M-10,115 C95,90 165,125 260,62 C320,22 375,38 430,18" fill="none" stroke="url(#silverRibbon)" stroke-width="11" stroke-linecap="round" opacity="0.5" />
+            <path d="M-10,82 C120,108 210,36 310,66 C365,82 400,54 430,42" fill="none" stroke="url(#silverRibbon)" stroke-width="5" stroke-linecap="round" opacity="0.4" />
+          </svg>
+
+          <div class="cover-vignette"></div>
+          <span class="cover-clock" id="live-clock">00:00</span>
+        </div>
+      </div>
+
+      <!-- Hàng Avatar đè lên ảnh bìa + Thẻ Telegram bên phải -->
+      <div class="hero-overlap-row">
+        <button class="avatar-ornate-trigger" id="avatar-trigger" type="button" aria-label="Xem phóng to avatar">
+          <span class="ornate-star av-star-top" aria-hidden="true">✦</span>
+          <span class="ornate-star av-star-bottom" aria-hidden="true">✦</span>
+          <span class="ornate-star av-star-left" aria-hidden="true">✦</span>
+          <span class="ornate-star av-star-right" aria-hidden="true">✦</span>
+
+          <div class="avatar-ornate-ring">
             <video
               id="avatar-video"
               class="avatar-media"
@@ -75,7 +110,7 @@
             <img
               id="avatar-fallback"
               class="avatar-media is-hidden"
-              src="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+              src="avatar.jpg"
               alt="Tung $𝓪𝓱𝓾𝓻 Avatar"
               referrerpolicy="no-referrer"
             />
@@ -83,60 +118,72 @@
           <span class="online-dot" title="Đang hoạt động"></span>
         </button>
 
-        <div class="profile-details">
-          <div class="name-line">
-            <h1 class="display-name">Tung $𝓪𝓱𝓾𝓻</h1>
-            <div class="classic-badges" aria-label="Huy hiệu">
-              <span class="badge-item" title="Tài khoản chính thức">
-                <i class="fa-solid fa-circle-check"></i>
-              </span>
-              <span class="badge-item" title="Phiên bản 2026">
-                <i class="fa-regular fa-gem"></i>
-              </span>
-            </div>
-            <span class="mini-clock" id="live-clock">00:00</span>
-          </div>
+        <!-- Cột phải ngay dưới ảnh bìa: Thẻ Telegram viền cổ điển -->
+        <div class="hero-right-col">
+          <button
+            class="tele-ornate-pill"
+            id="copy-handle-btn"
+            type="button"
+            title="Nhấn để sao chép @tung_tungsahurrr"
+          >
+            <span class="pill-star pill-star-top" aria-hidden="true">✦</span>
+            <span class="pill-star pill-star-bottom" aria-hidden="true">✦</span>
+            <i class="fa-brands fa-telegram"></i>
+            <span class="pill-divider">|</span>
+            <span class="tele-handle-text">@tung_tungsahurrr</span>
+          </button>
 
-          <div class="meta-line">
+          <div class="mini-meta-row">
             <span class="meta-stat" title="Lượt xem xác thực theo IP">
               <i class="fa-regular fa-eye"></i>
               <span id="view-count">8.203</span>
             </span>
             <span class="meta-sep">•</span>
-            <button class="meta-copy" id="copy-handle-btn" type="button" title="Nhấn để sao chép @Rioysl">
-              @Rioysl
-            </button>
-            <span class="meta-sep">•</span>
             <span class="meta-loc">
               <i class="fa-solid fa-location-dot"></i> VN
             </span>
           </div>
+        </div>
+      </div>
 
-          <p class="classic-bio">Less noise, more presence.</p>
-
-          <div class="quick-links">
-            <a
-              href="https://t.me/+AkHzMcYfN2VhYTVl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mini-icon-btn"
-              title="Tham gia nhóm Telegram"
-              aria-label="Nhóm Telegram"
-            >
-              <i class="fa-brands fa-telegram"></i>
-            </a>
-            <button class="mini-icon-btn" id="share-btn" type="button" title="Chia sẻ liên kết" aria-label="Chia sẻ">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </button>
-            <button class="mini-icon-btn" id="ip-info-btn" type="button" title="Trạng thái IP" aria-label="Thông tin IP">
-              <i class="fa-solid fa-shield-halved"></i>
-            </button>
+      <!-- Thông tin tên & nút nhanh gọn phía dưới -->
+      <div class="hero-body">
+        <div class="name-line">
+          <h1 class="display-name">Tung $𝓪𝓱𝓾𝓻</h1>
+          <div class="classic-badges" aria-label="Huy hiệu">
+            <span class="badge-item" title="Tài khoản chính thức">
+              <i class="fa-solid fa-circle-check"></i>
+            </span>
+            <span class="badge-item" title="Phiên bản 2026">
+              <i class="fa-regular fa-gem"></i>
+            </span>
           </div>
+        </div>
+
+        <p class="classic-bio">Less noise, more presence.</p>
+
+        <div class="quick-links">
+          <a
+            href="https://t.me/+AkHzMcYfN2VhYTVl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mini-icon-btn"
+            title="Tham gia nhóm Telegram"
+            aria-label="Nhóm Telegram"
+          >
+            <i class="fa-brands fa-telegram"></i>
+          </a>
+          <button class="mini-icon-btn" id="share-btn" type="button" title="Chia sẻ liên kết" aria-label="Chia sẻ">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+          <button class="mini-icon-btn" id="ip-info-btn" type="button" title="Trạng thái IP" aria-label="Thông tin IP">
+            <i class="fa-solid fa-shield-halved"></i>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- THẺ 2: BANNER CỘNG ĐỒNG TELEGRAM -->
+    <!-- THẺ 2: CỘNG ĐỒNG TELEGRAM -->
     <section class="glass-card community-card fade-up" style="--delay: 0.2s">
       <div class="card-bg-layer community-backdrop"></div>
 
@@ -156,7 +203,7 @@
             <span class="community-name">Tung $𝓪𝓱𝓾𝓻 Group</span>
             <span class="pill-tag">OFFICIAL</span>
           </div>
-          <span class="community-sub">Quản trị bởi <strong>Tung $𝓪𝓱𝓾𝓻</strong> • Không gian kết nối trực tiếp</span>
+          <span class="community-sub">Quản trị bởi <strong>@tung_tungsahurrr</strong> • Không gian kết nối trực tiếp</span>
         </div>
       </div>
 
@@ -231,11 +278,11 @@
     <footer class="classic-footer fade-up" style="--delay: 0.42s">
       <span>© 2026 Tung $𝓪𝓱𝓾𝓻</span>
       <span>•</span>
-      <span>@Rioysl</span>
+      <span>@tung_tungsahurrr</span>
     </footer>
   </main>
 
-  <!-- Cửa sổ phóng to Video Avatar (giống Telegram) -->
+  <!-- Cửa sổ xem phóng to Avatar (giống Telegram) -->
   <div class="avatar-lightbox" id="avatar-lightbox">
     <div class="lightbox-inner">
       <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">
@@ -255,12 +302,12 @@
       <img
         id="lightbox-fallback"
         class="lightbox-media is-hidden"
-        src="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
+        src="avatar.jpg"
         alt="Tung $𝓪𝓱𝓾𝓻 Avatar"
         referrerpolicy="no-referrer"
       />
       <div class="lightbox-caption">
-        <span>Tung $𝓪𝓱𝓾𝓻 • @Rioysl</span>
+        <span>Tung $𝓪𝓱𝓾𝓻 • @tung_tungsahurrr</span>
         <button class="lightbox-mute" id="lightbox-mute" type="button">
           <i class="fa-solid fa-volume-xmark"></i> Tiếng
         </button>
