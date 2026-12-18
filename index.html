@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tung $𝓪𝓱𝓾𝓻 • @tung_tungsahurrr</title>
-  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻 (@tung_tungsahurrr). Tham gia nhóm Telegram." />
+  <title>Tung $𝓪𝓱𝓾𝓻 • Admin | Telegram</title>
+  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻. Tham gia Cộng Đồng Vip trên Telegram." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 • Official Profile" />
-  <meta property="og:description" content="Official Profile & Telegram Community — Tung $𝓪𝓱𝓾𝓻." />
+  <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 • Cộng Đồng Vip" />
+  <meta property="og:description" content="Admin | Telegram — Tham gia nhóm chính thức ngay." />
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts & Font Awesome -->
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="intro.css" />
 </head>
 <body class="intro-active">
-  <!-- INTRO VIDEO -->
+  <!-- INTRO VIDEO (Dùng chung intro.css & intro.js hiện có) -->
   <div class="intro-overlay" id="intro-overlay">
     <div class="intro-video-stage">
       <video
@@ -48,243 +48,221 @@
     </div>
   </div>
 
-  <!-- Nền sao rơi cổ điển trên đen tuyền -->
-  <canvas id="starfield-canvas"></canvas>
-  <div class="vignette-layer"></div>
+  <!-- Nền đổi màu loang xen kẽ & ánh sáng phản ứng theo nhịp beat -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="mesh-blob blob-a"></div>
+    <div class="mesh-blob blob-b"></div>
+    <div class="mesh-blob blob-c"></div>
+  </div>
+  <canvas id="dust-canvas"></canvas>
 
-  <main class="stack-wrapper">
-    <!-- THẺ 1: VIDEO BÌA + AVATAR TÍCH HỢP (cover.mp4) -->
-    <section class="glass-card hero-card fade-up" style="--delay: 0.08s">
-      <!-- Khung hiển thị trọn vẹn video cover.mp4 không cắt xén -->
-      <div class="cover-video-stage">
-        <video
-          id="cover-video"
-          class="cover-video-media"
-          autoplay
-          loop
-          muted
-          playsinline
-          webkit-playsinline
-          preload="auto"
-          poster="cover.jpg"
-        >
-          <source src="cover.mp4" type="video/mp4" />
-        </video>
-
-        <img
-          id="cover-fallback"
-          class="cover-video-media is-hidden"
-          src="cover.jpg"
-          alt="Tung $𝓪𝓱𝓾𝓻 Cover"
-          referrerpolicy="no-referrer"
-        />
-
-        <!-- Lớp hòa mượt mép dưới vào khung kính -->
-        <div class="cover-bottom-fade" aria-hidden="true"></div>
-
-        <!-- Đồng hồ nhỏ góc trên phải -->
-        <span class="cover-clock" id="live-clock">00:00</span>
-
-        <!-- Vùng chạm ẩn khớp vòng tròn avatar góc trái để phóng to -->
-        <button
-          class="hotspot-avatar"
-          id="cover-zoom-btn"
-          type="button"
-          aria-label="Phóng to video ảnh đại diện"
-          title="Nhấn để phóng to"
-        ></button>
-
-        <!-- Vùng chạm ẩn khớp ô @tung_tungsahurrr góc phải để sao chép nhanh -->
-        <button
-          class="hotspot-handle"
-          id="hotspot-copy-btn"
-          type="button"
-          aria-label="Sao chép @tung_tungsahurrr"
-          title="Nhấn để sao chép @tung_tungsahurrr"
-        ></button>
-      </div>
-
-      <!-- Thông tin cổ điển gọn gàng bên dưới video -->
-      <div class="hero-body">
-        <div class="hero-header-row">
-          <div class="name-line">
-            <h1 class="display-name">Tung $𝓪𝓱𝓾𝓻</h1>
-            <div class="classic-badges" aria-label="Huy hiệu">
-              <span class="badge-item" title="Tài khoản chính thức">
-                <i class="fa-solid fa-circle-check"></i>
-              </span>
-              <span class="badge-item" title="Phiên bản 2026">
-                <i class="fa-regular fa-gem"></i>
-              </span>
-            </div>
-          </div>
-
-          <div class="mini-meta-row">
-            <span class="meta-stat" title="Lượt xem xác thực theo IP">
-              <i class="fa-regular fa-eye"></i>
-              <span id="view-count">8.203</span>
-            </span>
-            <span class="meta-sep">•</span>
-            <span class="meta-loc">
-              <i class="fa-solid fa-location-dot"></i> VN
-            </span>
-          </div>
-        </div>
-
-        <p class="classic-bio">Less noise, more presence.</p>
-
-        <div class="hero-actions-row">
-          <button class="handle-copy-chip" id="copy-handle-btn" type="button" title="Sao chép @tung_tungsahurrr">
-            <i class="fa-brands fa-telegram"></i>
-            <span>@tung_tungsahurrr</span>
-            <i class="fa-regular fa-copy"></i>
-          </button>
-
-          <div class="quick-links">
-            <button class="mini-icon-btn" id="share-btn" type="button" title="Chia sẻ liên kết" aria-label="Chia sẻ">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </button>
-            <button class="mini-icon-btn" id="ip-info-btn" type="button" title="Trạng thái IP" aria-label="Thông tin IP">
-              <i class="fa-solid fa-shield-halved"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- THẺ 2: CỘNG ĐỒNG TELEGRAM -->
-    <section class="glass-card community-card fade-up" style="--delay: 0.2s">
-      <div class="card-bg-layer community-backdrop"></div>
-
-      <div class="community-top">
-        <span class="micro-label">OFFICIAL COMMUNITY</span>
-        <span class="micro-tag">
-          <i class="fa-brands fa-telegram"></i> telegram info
-        </span>
-      </div>
-
-      <div class="community-main">
-        <div class="tele-emblem">
-          <i class="fa-brands fa-telegram"></i>
-        </div>
-        <div class="community-text">
-          <div class="community-title-row">
-            <span class="community-name">Tung $𝓪𝓱𝓾𝓻 Group</span>
-            <span class="pill-tag">OFFICIAL</span>
-          </div>
-          <span class="community-sub">Quản trị bởi <strong>@tung_tungsahurrr</strong> • Không gian kết nối trực tiếp</span>
-        </div>
-      </div>
-
-      <div class="community-bottom">
-        <div class="activity-pill">
-          <span class="pulse-dot"></span>
-          <span>Đang mở công khai</span>
-        </div>
-
-        <a
-          href="https://t.me/+AkHzMcYfN2VhYTVl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="join-btn"
-        >
-          <span>Tham gia nhóm</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- THẺ 3: TRÌNH PHÁT NHẠC CỔ ĐIỂN NGANG -->
-    <section class="glass-card player-card fade-up" style="--delay: 0.32s">
-      <div class="card-bg-layer player-backdrop"></div>
-
-      <div class="player-top">
-        <button class="player-icon-btn" id="mute-btn" type="button" aria-label="Bật hoặc tắt tiếng">
-          <i class="fa-solid fa-volume-high" id="mute-icon"></i>
-        </button>
-
-        <div class="track-title" id="track-title">Nocturne — Tung $𝓪𝓱𝓾𝓻</div>
-
-        <div class="sound-bars" id="sound-bars" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-      </div>
-
-      <div class="player-controls-row">
-        <span class="time-text" id="current-time">0:00</span>
-
-        <input
-          type="range"
-          id="seek-bar"
-          class="seek-bar"
-          min="0"
-          max="100"
-          value="0"
-          step="0.1"
-          aria-label="Tua nhạc"
-        />
-
-        <span class="time-text" id="duration-time">0:00</span>
-
-        <div class="transport-group">
-          <button class="transport-btn" id="prev-btn" type="button" aria-label="Phát lại từ đầu">
-            <i class="fa-solid fa-backward-step"></i>
-          </button>
-          <button class="play-circle-btn" id="play-btn" type="button" aria-label="Phát hoặc tạm dừng">
-            <i class="fa-solid fa-play" id="play-icon"></i>
-          </button>
-          <button class="transport-btn" id="next-btn" type="button" aria-label="Tua nhanh 10 giây">
-            <i class="fa-solid fa-forward-step"></i>
-          </button>
-        </div>
-      </div>
-
-      <audio id="bg-music" loop preload="metadata">
-        <source src="music.mp3" type="audio/mpeg" />
-      </audio>
-    </section>
-
-    <footer class="classic-footer fade-up" style="--delay: 0.42s">
-      <span>© 2026 Tung $𝓪𝓱𝓾𝓻</span>
-      <span>•</span>
-      <span>@tung_tungsahurrr</span>
-    </footer>
-  </main>
-
-  <!-- Cửa sổ xem phóng to video bìa/avatar -->
-  <div class="media-lightbox" id="media-lightbox">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Đóng">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <video
-        id="lightbox-video"
-        class="lightbox-media"
-        loop
-        muted
-        playsinline
-        webkit-playsinline
-        poster="cover.jpg"
-      >
-        <source src="cover.mp4" type="video/mp4" />
-      </video>
+  <!-- Khung Bento chính kiểu Obsidian & Silver -->
+  <main class="bento-shell beat-react" id="bento-shell">
+    <!-- KHỐI 1: ĐẦU TRANG NỀN ĐEN + AVATAR GIỮA + 2 CHỈ SỐ -->
+    <header class="hero-panel fade-up" style="--delay: 0.06s">
+      <!-- Ảnh 5 làm nền mờ nghệ thuật -->
       <img
-        id="lightbox-fallback"
-        class="lightbox-media is-hidden"
-        src="cover.jpg"
-        alt="Tung $𝓪𝓱𝓾𝓻 Cover"
+        src="img5.jpg"
+        alt=""
+        class="hero-bg-photo"
+        data-fallback="cover"
         referrerpolicy="no-referrer"
       />
-      <div class="lightbox-caption">
-        <span>Tung $𝓪𝓱𝓾𝓻 • @tung_tungsahurrr</span>
-        <button class="lightbox-mute" id="lightbox-mute" type="button">
-          <i class="fa-solid fa-volume-xmark"></i> Tiếng
+      <div class="hero-bg-overlay"></div>
+
+      <!-- Thanh nhỏ trên cùng -->
+      <div class="hero-top-bar">
+        <button class="circle-mini-btn" id="ip-status-btn" type="button" title="Xem trạng thái IP" aria-label="Thông tin IP">
+          <i class="fa-solid fa-chevron-left"></i>
         </button>
+        <span class="live-clock-chip" id="live-clock">00:00</span>
+      </div>
+
+      <!-- Hàng 3 cột: Lượt xem | Avatar (Ảnh 1) | Năm hoạt động -->
+      <div class="hero-identity-row">
+        <div class="hero-stat">
+          <span class="hero-stat-num" id="view-count">8.203</span>
+          <span class="hero-stat-label">lượt xem</span>
+        </div>
+
+        <button class="avatar-orbit beat-avatar" id="open-avatar-btn" type="button" aria-label="Xem ảnh đại diện">
+          <img
+            src="img1.jpg"
+            alt="Tung $𝓪𝓱𝓾𝓻"
+            class="avatar-photo"
+            data-fallback="avatar"
+            referrerpolicy="no-referrer"
+          />
+          <span class="online-indicator" title="Đang hoạt động"></span>
+        </button>
+
+        <div class="hero-stat">
+          <span class="hero-stat-num">2026</span>
+          <span class="hero-stat-label">hoạt động</span>
+        </div>
+      </div>
+
+      <!-- Tên & vai trò -->
+      <div class="hero-text-center">
+        <h1 class="profile-name">
+          <span>Tung $𝓪𝓱𝓾𝓻</span>
+          <i class="fa-solid fa-circle-check verified-tick"></i>
+        </h1>
+        <p class="profile-role">Admin | Telegram</p>
+      </div>
+
+      <!-- 2 Nút Pill giống mẫu: Tham gia nhóm & Liên hệ -->
+      <div class="hero-pill-actions">
+        <a
+          href="https://t.me/lienminhokmod"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="dark-pill-btn"
+        >
+          <i class="fa-brands fa-telegram"></i>
+          <span>Tham gia</span>
+        </a>
+
+        <button class="dark-pill-btn" id="copy-handle-btn" type="button">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>@tung_tungsahurrr</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KHỐI 2: LƯỚI BENTO 2 CỘT NỀN KÍNH BẠC -->
+    <section class="bento-two-col fade-up" style="--delay: 0.18s">
+      <!-- Ô trái: Ảnh 2 + trích dẫn + nút đen bo tròn -->
+      <article class="silver-card bio-card">
+        <button class="mini-avatar-wrap" type="button" data-gallery-index="1" aria-label="Xem ảnh 2">
+          <img
+            src="img2.jpg"
+            alt="Tung $𝓪𝓱𝓾𝓻"
+            data-fallback="avatar"
+            referrerpolicy="no-referrer"
+          />
+        </button>
+
+        <div class="mini-card-name">
+          <span>Tung $𝓪𝓱𝓾𝓻</span>
+          <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <p class="mini-card-quote">
+          Ít ồn ào, nhiều giá trị. Không gian kết nối trực tiếp cùng Admin.
+        </p>
+
+        <a
+          href="https://t.me/lienminhokmod"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="solid-dark-btn"
+        >
+          Vào nhóm
+        </a>
+      </article>
+
+      <!-- Ô phải: Ảnh 3 nảy nhẹ theo nhịp beat + nút điều khiển nhạc -->
+      <article class="silver-card visual-card">
+        <button class="visual-art-frame beat-art" type="button" data-gallery-index="2" aria-label="Xem ảnh 3">
+          <img
+            src="img3.jpg"
+            alt="Visual Art"
+            data-fallback="avatar"
+            referrerpolicy="no-referrer"
+          />
+        </button>
+
+        <button class="music-time-pill" id="music-pill-btn" type="button" title="Phát hoặc tạm dừng nhạc">
+          <i class="fa-solid fa-play" id="pill-play-icon"></i>
+          <span id="music-timer">00:00</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- KHỐI 3: THẺ NGANG CỘNG ĐỒNG VIP + ẢNH 4 -->
+    <a
+      href="https://t.me/lienminhokmod"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="silver-card vip-banner fade-up"
+      style="--delay: 0.3s"
+    >
+      <div class="vip-left">
+        <span class="vip-kicker">
+          <i class="fa-solid fa-sparkles"></i> Cộng Đồng Vip
+        </span>
+        <h2 class="vip-heading">Mở khóa đặc quyền &amp; cập nhật sớm nhất</h2>
+        <span class="vip-sub">Nhấn để vào t.me/lienminhokmod →</span>
+      </div>
+
+      <div class="vip-right">
+        <div class="vip-photo-frame beat-art">
+          <img
+            src="img4.jpg"
+            alt="Cộng Đồng Vip"
+            data-fallback="avatar"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      </div>
+    </a>
+
+    <!-- KHỐI 4: THANH DOCK 4 NÚT TRÒN ĐEN BÓNG Ở DƯỚI -->
+    <nav class="bottom-dock fade-up" style="--delay: 0.4s" aria-label="Tiện ích nhanh">
+      <button class="dock-btn" id="theme-cycle-btn" type="button" title="Đổi tông màu loang ngay">
+        <i class="fa-solid fa-star"></i>
+      </button>
+
+      <button class="dock-btn" id="dock-share-btn" type="button" title="Chia sẻ liên kết">
+        <i class="fa-solid fa-envelope"></i>
+      </button>
+
+      <button class="dock-btn" id="gallery-btn" type="button" title="Xem bộ sưu tập 5 ảnh">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+
+      <button class="dock-btn" id="dock-play-btn" type="button" title="Phát / Dừng nhạc nền">
+        <i class="fa-solid fa-play" id="dock-play-icon"></i>
+      </button>
+    </nav>
+
+    <audio id="bg-music" loop preload="metadata" crossorigin="anonymous">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+  </main>
+
+  <!-- Cửa sổ xem Bộ sưu tập 5 ảnh (img1 -> img5) -->
+  <div class="gallery-modal" id="gallery-modal">
+    <div class="gallery-box">
+      <div class="gallery-head">
+        <span>Bộ sưu tập • 5 ảnh</span>
+        <button class="gallery-close" id="gallery-close" type="button" aria-label="Đóng">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="gallery-stage">
+        <button class="gallery-nav prev" id="gal-prev" type="button" aria-label="Ảnh trước">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img id="gal-main-img" src="img1.jpg" alt="Gallery" referrerpolicy="no-referrer" />
+        <button class="gallery-nav next" id="gal-next" type="button" aria-label="Ảnh tiếp theo">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <div class="gallery-thumbs" id="gallery-thumbs">
+        <button type="button" class="thumb-item active" data-idx="0"><img src="img1.jpg" alt="Ảnh 1" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
+        <button type="button" class="thumb-item" data-idx="1"><img src="img2.jpg" alt="Ảnh 2" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
+        <button type="button" class="thumb-item" data-idx="2"><img src="img3.jpg" alt="Ảnh 3" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
+        <button type="button" class="thumb-item" data-idx="3"><img src="img4.jpg" alt="Ảnh 4" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
+        <button type="button" class="thumb-item" data-idx="4"><img src="img5.jpg" alt="Ảnh 5" data-fallback="avatar" referrerpolicy="no-referrer" /></button>
       </div>
     </div>
   </div>
 
-  <!-- Toast thông báo gọn -->
+  <!-- Toast thông báo -->
   <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
