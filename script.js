@@ -20,12 +20,10 @@ function switchAvatarToImage() {
   lightboxMuteBtn.classList.add("is-hidden");
 }
 
-// Nếu chưa up file avatar.mp4 thì tự chuyển sang ảnh Google Drive
 const videoSource = avatarVideo.querySelector("source");
 videoSource.addEventListener("error", switchAvatarToImage);
 avatarVideo.addEventListener("error", switchAvatarToImage);
 
-// Dự phòng thêm nếu ảnh Drive chính lỗi
 let imgFallbackStep = 0;
 function handleImageFallback(imgEl) {
   imgEl.addEventListener("error", () => {
@@ -34,14 +32,13 @@ function handleImageFallback(imgEl) {
       imgEl.src = `https://drive.google.com/thumbnail?id=${DRIVE_ID}&sz=w800`;
     } else {
       imgEl.src =
-        "https://ui-avatars.com/api/?name=Rio&background=12131a&color=ffffff&size=256&bold=true";
+        "https://ui-avatars.com/api/?name=Tung+Sahur&background=12131a&color=ffffff&size=256&bold=true";
     }
   });
 }
 handleImageFallback(avatarFallback);
 handleImageFallback(lightboxFallback);
 
-// Chạm vào avatar để phóng to giống Telegram
 document.getElementById("avatar-trigger").addEventListener("click", () => {
   lightbox.classList.add("open");
   if (hasVideoAvatar) {
@@ -111,7 +108,7 @@ function tryPlayViewAnimation() {
   animateCount(document.getElementById("view-count"), BASE_VIEWS, targetViews);
 }
 
-window.addEventListener("rio:intro-done", () => {
+window.addEventListener("profile:intro-done", () => {
   introFinished = true;
   tryPlayViewAnimation();
   if (hasVideoAvatar) avatarVideo.play().catch(() => {});
@@ -167,7 +164,7 @@ async function initIpViewCounter() {
 initIpViewCounter();
 
 // ==========================================
-// 4. TOAST, COPY @RIOYSL, CHIA SẺ & XEM IP
+// 4. TOAST, COPY HANDLE, CHIA SẺ & XEM IP
 // ==========================================
 let toastTimer;
 function showToast(msg) {
@@ -191,7 +188,7 @@ document.getElementById("share-btn").addEventListener("click", async () => {
   const url = window.location.href;
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Rio • @Rioysl", url });
+      await navigator.share({ title: "Tung $𝓪𝓱𝓾𝓻 • Official Profile", url });
       return;
     } catch {}
   }
@@ -208,7 +205,7 @@ document.getElementById("ip-info-btn").addEventListener("click", () => {
 });
 
 // ==========================================
-// 5. TRÌNH PHÁT NHẠC CỔ ĐIỂN (THẺ 3)
+// 5. TRÌNH PHÁT NHẠC CỔ ĐIỂN
 // ==========================================
 const audio = document.getElementById("bg-music");
 const playBtn = document.getElementById("play-btn");
