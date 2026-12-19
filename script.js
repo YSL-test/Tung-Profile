@@ -1,6 +1,6 @@
 (() => {
   /* =========================================================
-     1. CẤU HÌNH DỰ ÁN & FALLBACK VIDEO -> ẢNH DRIVE
+     1. CẤU HÌNH DỰ ÁN & FALLBACK ẢNH
      ========================================================= */
   const CONFIG = {
     PROFILE_URL: "https://long2010-dotcom.github.io/RioProfile/",
@@ -9,41 +9,23 @@
     COUNTER_ENDPOINT: "https://api.counterapi.dev/v1/rio-profile-rioysl/unique-ip-views",
     STORAGE_IPS_KEY: "rio_counted_ips",
     STORAGE_VIEWS_KEY: "rio_cached_views",
-    GALLERY_VIDEOS: ["img1.mp4", "img2.mp4", "img3.mp4", "img4.mp4", "img5.mp4"]
+    GALLERY_IMAGES: ["img1.jpg", "img2.jpg", "img3.jpg", "img4.jpg", "img5.jpg"]
   };
 
-  // Tự động thay video bằng ảnh dự phòng Drive nếu thiếu file .mp4
-  function replaceVideoWithFallback(videoEl) {
-    if (!videoEl || !videoEl.parentNode) return;
-    const img = document.createElement("img");
-    img.src = videoEl.dataset.fallback || CONFIG.FALLBACK_IMG;
-    img.alt = videoEl.getAttribute("aria-label") || "";
-    img.className = videoEl.className.replace("auto-loop-video", "").trim();
-    videoEl.parentNode.replaceChild(img, videoEl);
-  }
-
-  function bindVideoFallbacks(root = document) {
-    root.querySelectorAll("video.auto-loop-video").forEach((video) => {
-      if (video.dataset.fallbackBound) return;
-      video.dataset.fallbackBound = "1";
-      video.muted = true;
-      video.addEventListener("error", () => replaceVideoWithFallback(video));
+  // Tự động thay ảnh dự phòng Drive nếu ảnh cục bộ lỗi/chưa upload
+  function bindImageFallbacks(root = document) {
+    root.querySelectorAll("img").forEach((img) => {
+      if (img.dataset.fallbackBound) return;
+      img.dataset.fallbackBound = "1";
+      img.addEventListener("error", () => {
+        const fb = img.dataset.fallback || CONFIG.FALLBACK_IMG;
+        if (img.src !== fb) {
+          img.src = fb;
+        }
+      });
     });
   }
-
-  function resumeAllLoopVideos() {
-    document.querySelectorAll("video.auto-loop-video").forEach((video) => {
-      video.muted = true;
-      if (video.paused) {
-        video.play().catch(() => {});
-      }
-    });
-  }
-
-  bindVideoFallbacks();
-  resumeAllLoopVideos();
-  window.addEventListener("profile:intro-done", resumeAllLoopVideos);
-  window.addEventListener("pointerdown", resumeAllLoopVideos, { once: true });
+  bindImageFallbacks();
 
   /* =========================================================
      2. TOAST THÔNG BÁO
@@ -427,13 +409,14 @@
     audioEl.addEventListener("play", () => updateMusicButtons(true));
   }
 
-  // Vòng lặp đọc dải bass (~1.2% card, ~3.2% khung media) + nhịp thở êm khi tắt nhạc
+  // Vòng lặp đọc dải bass (~1.2% card, ~3.2% khung ảnh) + nhịp thở êm khi tắt nhạc
   let smoothBass = 0;
   function runBeatLoop(now) {
     const rootStyle = document.documentElement.style;
 
     if (audioEl && !audioEl.paused && analyser && freqData) {
       analyser.getByteFrequencyData(freqData);
+      // Lấy trung bình 10 bin bass đầu tiên
       let sum = 0;
       const bassBins = 10;
       for (let i = 0; i < bassBins; i++) {
@@ -442,15 +425,16 @@
       const rawBass = sum / (bassBins * 255);
       smoothBass += (rawBass - smoothBass) * 0.22;
 
-      const cardScale = 1 + smoothBass * 0.012;
-      const artScale = 1 + smoothBass * 0.032;
+      const cardScale = 1 + smoothBass * 0.012;     // ~1.2%
+      const artScale = 1 + smoothBass * 0.032;      // ~3.2%
       const glow = Math.min(1, smoothBass * 1.35);
 
       rootStyle.setProperty("--beat-scale", cardScale.toFixed(4));
       rootStyle.setProperty("--beat-art-scale", artScale.toFixed(4));
       rootStyle.setProperty("--beat-glow", glow.toFixed(3));
     } else {
-      const breath = (Math.sin(now * 0.0014) + 1) * 0.5;
+      // Nhịp thở rất êm khi tắt nhạc
+      const breath = (Math.sin(now * 0.0014) + 1) * 0.5; // 0 -> 1
       const idleCard = 1 + breath * 0.003;
       const idleArt = 1 + breath * 0.01;
       const idleGlow = 0.14 + breath * 0.16;
@@ -465,73 +449,43 @@
   requestAnimationFrame(runBeatLoop);
 
   /* =========================================================
-     8. MODAL BỘ SƯU TẬP 5 VIDEO (.mp4)
+     8. MODAL BỘ SƯU TẬP 5 ẢNH
      ========================================================= */
   const galleryModal = document.getElementById("galleryModal");
   const dockGalleryBtn = document.getElementById("dockGalleryBtn");
   const galleryCloseBtn = document.getElementById("galleryCloseBtn");
   const galleryPrevBtn = document.getElementById("galleryPrevBtn");
   const galleryNextBtn = document.getElementById("galleryNextBtn");
-  const galleryMainVideo = document.getElementById("galleryMainVideo");
-  const galleryFallbackImg = document.getElementById("galleryFallbackImg");
+  const galleryMainImg = document.getElementById("galleryMainImg");
   const galleryCounter = document.getElementById("galleryCounter");
   const galleryThumbs = document.getElementById("galleryThumbs");
 
   let galleryIndex = 0;
 
-  if (galleryMainVideo) {
-    galleryMainVideo.addEventListener("error", () => {
-      galleryMainVideo.hidden = true;
-      if (galleryFallbackImg) galleryFallbackImg.hidden = false;
-    });
-  }
-
   function renderGalleryThumbs() {
     if (!galleryThumbs) return;
     galleryThumbs.innerHTML = "";
-    CONFIG.GALLERY_VIDEOS.forEach((src, idx) => {
+    CONFIG.GALLERY_IMAGES.forEach((src, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "gallery-thumb-btn";
-      btn.setAttribute("aria-label", `Xem video ${idx + 1}`);
-
-      const vid = document.createElement("video");
-      vid.src = `${src}#t=0.1`;
-      vid.muted = true;
-      vid.playsInline = true;
-      vid.preload = "metadata";
-      vid.poster = CONFIG.FALLBACK_IMG;
-      vid.addEventListener("error", () => {
-        const fb = document.createElement("img");
-        fb.src = CONFIG.FALLBACK_IMG;
-        fb.alt = `Video ${idx + 1}`;
-        btn.innerHTML = "";
-        btn.appendChild(fb);
-      });
-
-      btn.appendChild(vid);
+      btn.setAttribute("aria-label", `Xem ảnh ${idx + 1}`);
+      btn.innerHTML = `<img src="${src}" alt="Ảnh ${idx + 1}" data-fallback="${CONFIG.FALLBACK_IMG}">`;
       btn.addEventListener("click", () => setGalleryIndex(idx));
       galleryThumbs.appendChild(btn);
     });
+    bindImageFallbacks(galleryThumbs);
   }
 
   function setGalleryIndex(idx) {
-    const total = CONFIG.GALLERY_VIDEOS.length;
+    const total = CONFIG.GALLERY_IMAGES.length;
     galleryIndex = (idx + total) % total;
-
-    if (galleryMainVideo) {
-      galleryMainVideo.hidden = false;
-      if (galleryFallbackImg) galleryFallbackImg.hidden = true;
-      galleryMainVideo.src = CONFIG.GALLERY_VIDEOS[galleryIndex];
-      galleryMainVideo.muted = true;
-      galleryMainVideo.load();
-      galleryMainVideo.play().catch(() => {});
+    if (galleryMainImg) {
+      galleryMainImg.src = CONFIG.GALLERY_IMAGES[galleryIndex];
     }
-
     if (galleryCounter) {
       galleryCounter.textContent = `${galleryIndex + 1} / ${total}`;
     }
-
     if (galleryThumbs) {
       galleryThumbs.querySelectorAll(".gallery-thumb-btn").forEach((el, i) => {
         el.classList.toggle("is-active", i === galleryIndex);
@@ -547,11 +501,6 @@
 
   function closeGallery() {
     if (!galleryModal) return;
-    if (galleryMainVideo) {
-      try {
-        galleryMainVideo.pause();
-      } catch (_) {}
-    }
     galleryModal.setAttribute("hidden", "");
   }
 
