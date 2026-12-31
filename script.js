@@ -26,7 +26,7 @@
       price: "Liên hệ trực tiếp",
       desc: "Kết nối trực tiếp với Admin để được hướng dẫn chi tiết quyền lợi thành viên và nhận hỗ trợ nhanh nhất trong Cộng Đồng Vip.",
       perks: [
-        "Hỗ trợ trực tiếp 1-1 qua Telegram",
+        "Hỗ trợ trực tiếp 1-1 qua Telegram / Zalo",
         "Cập nhật thông tin & ưu tiên sớm",
         "Giải đáp nhanh trong khung giờ hoạt động"
       ],
@@ -76,7 +76,7 @@
       perks: [
         "Làm việc trực tiếp với Admin",
         "Thông tin bảo mật & rõ ràng",
-        "Phản hồi ưu tiên qua Telegram / Facebook"
+        "Phản hồi ưu tiên qua Telegram / Zalo / Facebook"
       ],
       orderMessage: "Chào Admin Tung $ahur, mình muốn trao đổi mục Hợp tác & Giao dịch riêng."
     }
@@ -93,7 +93,6 @@
     const saveData = Boolean(navigator.connection && navigator.connection.saveData);
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Nhận diện iPhone đời cũ (màn hình nhỏ / iOS cũ) hoặc Android RAM/CPU thấp
     const isSmallOrOlderIOS = /iPhone/i.test(ua) && (window.screen.height <= 736 || /OS 1[0-5]_/i.test(ua));
     const isLowSpecAndroid = /Android/i.test(ua) && ((memory > 0 && memory <= 4) || cores <= 4);
 
@@ -128,17 +127,14 @@
     video.muted = true;
     video.addEventListener("error", () => replaceVideoWithFallback(video));
 
-    // Trên máy đời thấp, video nền mờ Hero chỉ giữ khung đầu để tiết kiệm GPU
     if (IS_PERF_LITE && video.dataset.bgVideo === "1") {
       video.removeAttribute("autoplay");
       video.pause();
     }
   });
 
-  // Chỉ phát video đang nằm trong màn hình để tránh lag trên iPhone / Android
-  let videoObserver = null;
   if ("IntersectionObserver" in window) {
-    videoObserver = new IntersectionObserver(
+    const videoObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           const v = entry.target;
@@ -196,7 +192,6 @@
     revealPage();
   } else {
     window.addEventListener("profile:intro-done", revealPage);
-    // An toàn phòng trường hợp intro bị bỏ qua nhanh
     setTimeout(() => {
       if (!document.body.classList.contains("intro-active")) {
         revealPage();
@@ -447,7 +442,56 @@
   });
 
   /* =========================================================
-     9. COPY TELEGRAM, CHỐT ĐƠN 1 CHẠM & CHIA SẺ LINK
+     9. MODAL MÃ QR ZALO (zalo.png)
+     ========================================================= */
+  const zaloModal = document.getElementById("zaloModal");
+  const zaloCloseBtn = document.getElementById("zaloCloseBtn");
+  const zaloQrImg = document.getElementById("zaloQrImg");
+  const zaloQrMissing = document.getElementById("zaloQrMissing");
+  const zaloDownloadBtn = document.getElementById("zaloDownloadBtn");
+
+  if (zaloQrImg) {
+    zaloQrImg.addEventListener("error", () => {
+      zaloQrImg.hidden = true;
+      if (zaloQrMissing) zaloQrMissing.hidden = false;
+      if (zaloDownloadBtn) zaloDownloadBtn.hidden = true;
+    });
+    zaloQrImg.addEventListener("load", () => {
+      zaloQrImg.hidden = false;
+      if (zaloQrMissing) zaloQrMissing.hidden = true;
+      if (zaloDownloadBtn) zaloDownloadBtn.hidden = false;
+    });
+  }
+
+  function openZaloModal() {
+    if (!zaloModal) return;
+    zaloModal.removeAttribute("hidden");
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => {
+      zaloModal.classList.add("is-open");
+    });
+  }
+
+  function closeZaloModal() {
+    if (!zaloModal || zaloModal.hasAttribute("hidden")) return;
+    zaloModal.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    setTimeout(() => {
+      zaloModal.setAttribute("hidden", "");
+    }, 260);
+  }
+
+  document.querySelectorAll("[data-open-zalo]").forEach((el) => {
+    el.addEventListener("click", openZaloModal);
+  });
+
+  if (zaloCloseBtn) zaloCloseBtn.addEventListener("click", closeZaloModal);
+  document.querySelectorAll("[data-close-zalo]").forEach((el) => {
+    el.addEventListener("click", closeZaloModal);
+  });
+
+  /* =========================================================
+     10. COPY TELEGRAM, CHỐT ĐƠN 1 CHẠM & CHIA SẺ LINK
      ========================================================= */
   async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -526,7 +570,7 @@
   }
 
   /* =========================================================
-     10. BỘ ĐẾM LƯỢT XEM THEO IP + TRẠNG THÁI IP
+     11. BỘ ĐẾM LƯỢT XEM THEO IP + TRẠNG THÁI IP
      ========================================================= */
   const viewCountEl = document.getElementById("viewCount");
   const ipStatusBtn = document.getElementById("ipStatusBtn");
@@ -653,7 +697,7 @@
   syncUniqueIpViews();
 
   /* =========================================================
-     11. NHẠC NỀN WEB AUDIO API BEAT-REACTIVE (TIẾT KIỆM CPU)
+     12. NHẠC NỀN WEB AUDIO API BEAT-REACTIVE (TIẾT KIỆM CPU)
      ========================================================= */
   const audioEl = document.getElementById("bgMusic");
   const musicPillBtn = document.getElementById("musicPillBtn");
@@ -747,7 +791,6 @@
     requestAnimationFrame(runBeatLoop);
     if (document.hidden) return;
 
-    // Trên máy đời thấp giới hạn ~28fps để giữ mượt thao tác cuộn
     const minDelta = IS_PERF_LITE ? 36 : 16;
     if (now - lastBeatTick < minDelta) return;
     lastBeatTick = now;
@@ -786,7 +829,7 @@
   requestAnimationFrame(runBeatLoop);
 
   /* =========================================================
-     12. MODAL BỘ SƯU TẬP 5 VIDEO (.mp4)
+     13. MODAL BỘ SƯU TẬP 5 VIDEO (.mp4)
      ========================================================= */
   const galleryModal = document.getElementById("galleryModal");
   const dockGalleryBtn = document.getElementById("dockGalleryBtn");
@@ -892,6 +935,7 @@
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeItemSheet();
+      closeZaloModal();
       closeGallery();
     }
     if (!galleryModal || galleryModal.hasAttribute("hidden")) return;
@@ -900,7 +944,7 @@
   });
 
   /* =========================================================
-     13. HẠT SÁNG NỀN BẠC NHẸ (TỰ GIẢM TẢI CHO MÁY ĐỜI THẤP)
+     14. HẠT SÁNG NỀN BẠC NHẸ (TỰ GIẢM TẢI CHO MÁY ĐỜI THẤP)
      ========================================================= */
   const canvas = document.getElementById("particleCanvas");
   if (canvas) {
