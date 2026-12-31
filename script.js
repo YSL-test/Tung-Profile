@@ -1,9 +1,11 @@
 (() => {
   /* =========================================================
-     1. CẤU HÌNH DỰ ÁN & FALLBACK VIDEO -> ẢNH DRIVE
+     1. CẤU HÌNH DỰ ÁN & DANH MỤC CUNG CẤP (DỄ CHỈNH SỬA)
      ========================================================= */
   const CONFIG = {
     PROFILE_URL: "https://long2010-dotcom.github.io/RioProfile/",
+    TELEGRAM_DM_URL: "https://t.me/tung_tungsahurrr",
+    TELEGRAM_HANDLE: "@tung_tungsahurrr",
     FALLBACK_IMG: "https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800",
     BASE_VIEWS: 8203,
     COUNTER_ENDPOINT: "https://api.counterapi.dev/v1/rio-profile-rioysl/unique-ip-views",
@@ -12,7 +14,105 @@
     GALLERY_VIDEOS: ["img1.mp4", "img2.mp4", "img3.mp4", "img4.mp4", "img5.mp4"]
   };
 
-  // Tự động thay video bằng ảnh dự phòng Drive nếu thiếu file .mp4
+  // Chỉnh sửa trực tiếp 4 mục cung cấp tại đây
+  const CATALOG_ITEMS = [
+    {
+      id: "vip-access",
+      category: "service",
+      icon: "✦",
+      badge: "Phổ biến",
+      name: "Hỗ trợ Cộng Đồng Vip",
+      short: "Tư vấn tham gia, quyền lợi nhóm & cập nhật ưu tiên.",
+      price: "Liên hệ trực tiếp",
+      desc: "Kết nối trực tiếp với Admin để được hướng dẫn chi tiết quyền lợi thành viên và nhận hỗ trợ nhanh nhất trong Cộng Đồng Vip.",
+      perks: [
+        "Hỗ trợ trực tiếp 1-1 qua Telegram",
+        "Cập nhật thông tin & ưu tiên sớm",
+        "Giải đáp nhanh trong khung giờ hoạt động"
+      ],
+      orderMessage: "Chào Admin Tung $ahur, mình cần tư vấn mục Hỗ trợ Cộng Đồng Vip."
+    },
+    {
+      id: "supply-pack",
+      category: "supply",
+      icon: "◈",
+      badge: "Sẵn hàng",
+      name: "Cung cấp theo nhu cầu",
+      short: "Đặt nhanh đúng yêu cầu, bàn giao rõ ràng & gọn gàng.",
+      price: "Báo giá theo yêu cầu",
+      desc: "Tiếp nhận yêu cầu cụ thể từ khách hàng, kiểm tra kỹ trước khi bàn giao và hỗ trợ xử lý phát sinh minh bạch.",
+      perks: [
+        "Kiểm tra đầy đủ trước khi bàn giao",
+        "Tốc độ xử lý nhanh, báo tiến độ rõ",
+        "Hỗ trợ sau bàn giao chu đáo"
+      ],
+      orderMessage: "Chào Admin Tung $ahur, mình cần đặt mục Cung cấp theo nhu cầu."
+    },
+    {
+      id: "setup-design",
+      category: "service",
+      icon: "❖",
+      badge: "Mới",
+      name: "Setup Profile & Kênh",
+      short: "Thiết kế giao diện giới thiệu cá nhân chuẩn mượt trên mobile.",
+      price: "Thỏa thuận",
+      desc: "Dựng trang giới thiệu cá nhân hoặc tối ưu kênh hiển thị theo phong cách tối giản, chạy nhẹ trên cả iPhone lẫn Android.",
+      perks: [
+        "Tùy chỉnh phong cách riêng theo yêu cầu",
+        "Tối ưu tốc độ tải cho điện thoại đời thấp",
+        "Hướng dẫn tự chỉnh sửa dễ dàng"
+      ],
+      orderMessage: "Chào Admin Tung $ahur, mình muốn tư vấn dịch vụ Setup Profile & Kênh."
+    },
+    {
+      id: "direct-collab",
+      category: "supply",
+      icon: "⚡",
+      badge: "24/7",
+      name: "Hợp tác & Giao dịch riêng",
+      short: "Trao đổi công việc, kết nối cộng tác và hỗ trợ ưu tiên.",
+      price: "Trao đổi trực tiếp",
+      desc: "Dành cho đối tác hoặc khách quen cần trao đổi nhanh, làm việc trực tiếp không qua trung gian.",
+      perks: [
+        "Làm việc trực tiếp với Admin",
+        "Thông tin bảo mật & rõ ràng",
+        "Phản hồi ưu tiên qua Telegram / Facebook"
+      ],
+      orderMessage: "Chào Admin Tung $ahur, mình muốn trao đổi mục Hợp tác & Giao dịch riêng."
+    }
+  ];
+
+  /* =========================================================
+     2. NHẬN DIỆN THIẾT BỊ ĐỜI THẤP (IPHONE / ANDROID) -> PERF-LITE
+     ========================================================= */
+  function detectLowEndDevice() {
+    const ua = navigator.userAgent || "";
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+    const cores = navigator.hardwareConcurrency || 4;
+    const memory = navigator.deviceMemory || 0;
+    const saveData = Boolean(navigator.connection && navigator.connection.saveData);
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Nhận diện iPhone đời cũ (màn hình nhỏ / iOS cũ) hoặc Android RAM/CPU thấp
+    const isSmallOrOlderIOS = /iPhone/i.test(ua) && (window.screen.height <= 736 || /OS 1[0-5]_/i.test(ua));
+    const isLowSpecAndroid = /Android/i.test(ua) && ((memory > 0 && memory <= 4) || cores <= 4);
+
+    return saveData || reducedMotion || isSmallOrOlderIOS || isLowSpecAndroid || (isMobile && cores <= 4);
+  }
+
+  const IS_PERF_LITE = detectLowEndDevice();
+  if (IS_PERF_LITE) {
+    document.documentElement.classList.add("perf-lite");
+  }
+
+  const perfModeText = document.getElementById("perfModeText");
+  if (perfModeText) {
+    perfModeText.textContent = IS_PERF_LITE ? "Tối ưu mượt (Lite)" : "Tiêu chuẩn (Full)";
+  }
+
+  /* =========================================================
+     3. QUẢN LÝ VIDEO MƯỢT (LAZY PLAY + FALLBACK DRIVE)
+     ========================================================= */
   function replaceVideoWithFallback(videoEl) {
     if (!videoEl || !videoEl.parentNode) return;
     const img = document.createElement("img");
@@ -22,31 +122,90 @@
     videoEl.parentNode.replaceChild(img, videoEl);
   }
 
-  function bindVideoFallbacks(root = document) {
-    root.querySelectorAll("video.auto-loop-video").forEach((video) => {
-      if (video.dataset.fallbackBound) return;
-      video.dataset.fallbackBound = "1";
-      video.muted = true;
-      video.addEventListener("error", () => replaceVideoWithFallback(video));
-    });
+  const loopVideos = Array.from(document.querySelectorAll("video.auto-loop-video"));
+
+  loopVideos.forEach((video) => {
+    video.muted = true;
+    video.addEventListener("error", () => replaceVideoWithFallback(video));
+
+    // Trên máy đời thấp, video nền mờ Hero chỉ giữ khung đầu để tiết kiệm GPU
+    if (IS_PERF_LITE && video.dataset.bgVideo === "1") {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+  });
+
+  // Chỉ phát video đang nằm trong màn hình để tránh lag trên iPhone / Android
+  let videoObserver = null;
+  if ("IntersectionObserver" in window) {
+    videoObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const v = entry.target;
+          if (IS_PERF_LITE && v.dataset.bgVideo === "1") return;
+          if (entry.isIntersecting && !document.hidden) {
+            v.muted = true;
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    loopVideos.forEach((v) => videoObserver.observe(v));
   }
 
-  function resumeAllLoopVideos() {
-    document.querySelectorAll("video.auto-loop-video").forEach((video) => {
-      video.muted = true;
-      if (video.paused) {
-        video.play().catch(() => {});
+  function resumeVisibleLoopVideos() {
+    if (document.hidden) return;
+    loopVideos.forEach((v) => {
+      if (IS_PERF_LITE && v.dataset.bgVideo === "1") return;
+      const rect = v.getBoundingClientRect();
+      const inView = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (inView && v.paused) {
+        v.muted = true;
+        v.play().catch(() => {});
       }
     });
   }
 
-  bindVideoFallbacks();
-  resumeAllLoopVideos();
-  window.addEventListener("profile:intro-done", resumeAllLoopVideos);
-  window.addEventListener("pointerdown", resumeAllLoopVideos, { once: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      loopVideos.forEach((v) => v.pause());
+    } else {
+      resumeVisibleLoopVideos();
+    }
+  });
+
+  window.addEventListener("pointerdown", resumeVisibleLoopVideos, { once: true });
 
   /* =========================================================
-     2. TOAST THÔNG BÁO
+     4. HIỆU ỨNG HIỆN KHỐI TUẦN TỰ SAU INTRO (BLUR-TO-SHARP)
+     ========================================================= */
+  const revealItems = document.querySelectorAll(".reveal-item");
+  let pageRevealed = false;
+
+  function revealPage() {
+    if (pageRevealed) return;
+    pageRevealed = true;
+    revealItems.forEach((el) => el.classList.add("is-revealed"));
+    resumeVisibleLoopVideos();
+  }
+
+  if (window.__RIO_INTRO_DONE__) {
+    revealPage();
+  } else {
+    window.addEventListener("profile:intro-done", revealPage);
+    // An toàn phòng trường hợp intro bị bỏ qua nhanh
+    setTimeout(() => {
+      if (!document.body.classList.contains("intro-active")) {
+        revealPage();
+      }
+    }, 1500);
+  }
+
+  /* =========================================================
+     5. TOAST THÔNG BÁO
      ========================================================= */
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
@@ -62,7 +221,7 @@
   }
 
   /* =========================================================
-     3. 5 BẢNG MÀU LOANG XEN KẼ TỰ ĐỘNG MỖI 4.5 GIÂY
+     6. 5 BẢNG MÀU LOANG XEN KẼ TỰ ĐỘNG MỖI 4.5 GIÂY
      ========================================================= */
   const AURA_PALETTES = [
     {
@@ -120,6 +279,7 @@
   function startAutoPalette() {
     clearInterval(paletteInterval);
     paletteInterval = setInterval(() => {
+      if (document.hidden) return;
       currentPaletteIndex = (currentPaletteIndex + 1) % AURA_PALETTES.length;
       applyPalette(currentPaletteIndex, false);
     }, 4500);
@@ -138,10 +298,13 @@
   }
 
   /* =========================================================
-     4. ĐỒNG HỒ GIỜ VIỆT NAM (Asia/Ho_Chi_Minh)
+     7. ĐỒNG HỒ GIỜ VIỆT NAM & TRẠNG THÁI NHẬN ĐƠN
      ========================================================= */
   const vnClockEl = document.getElementById("vnClock");
-  const vnFormatter = new Intl.DateTimeFormat("vi-VN", {
+  const workStatusText = document.getElementById("workStatusText");
+  const workStatusDot = document.getElementById("workStatusDot");
+
+  const vnTimeFmt = new Intl.DateTimeFormat("vi-VN", {
     timeZone: "Asia/Ho_Chi_Minh",
     hour: "2-digit",
     minute: "2-digit",
@@ -149,16 +312,142 @@
     hour12: false
   });
 
+  const vnHourFmt = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    hour: "2-digit",
+    hour12: false
+  });
+
   function updateClock() {
+    const now = new Date();
     if (vnClockEl) {
-      vnClockEl.textContent = vnFormatter.format(new Date());
+      vnClockEl.textContent = vnTimeFmt.format(now);
+    }
+    const vnHour = parseInt(vnHourFmt.format(now), 10);
+    const isActiveHours = vnHour >= 8 && vnHour < 23;
+    if (workStatusText) {
+      workStatusText.textContent = isActiveHours ? "Nhận đơn" : "Nhắn tin";
+    }
+    if (workStatusDot) {
+      workStatusDot.classList.toggle("is-night", !isActiveHours);
     }
   }
   updateClock();
   setInterval(updateClock, 1000);
 
   /* =========================================================
-     5. COPY TELEGRAM & CHIA SẺ LINK
+     8. DANH MỤC CUNG CẤP 2x2 + TAB TRƯỢT + BOTTOM SHEET CHỐT ĐƠN
+     ========================================================= */
+  const catalogGrid = document.getElementById("catalogGrid");
+  const filterTabsWrap = document.getElementById("catalogFilterTabs");
+  const filterSlider = document.getElementById("filterSlider");
+  const itemSheet = document.getElementById("itemSheet");
+  const sheetBadge = document.getElementById("sheetBadge");
+  const sheetTitle = document.getElementById("sheetTitle");
+  const sheetPrice = document.getElementById("sheetPrice");
+  const sheetDesc = document.getElementById("sheetDesc");
+  const sheetPerks = document.getElementById("sheetPerks");
+  const sheetOrderBtn = document.getElementById("sheetOrderBtn");
+  const sheetCopyMsgBtn = document.getElementById("sheetCopyMsgBtn");
+  const sheetCloseBtn = document.getElementById("sheetCloseBtn");
+
+  let activeCatalogItem = null;
+
+  function moveFilterSlider(activeBtn) {
+    if (!filterSlider || !activeBtn) return;
+    filterSlider.style.width = `${activeBtn.offsetWidth}px`;
+    filterSlider.style.transform = `translate3d(${activeBtn.offsetLeft - 4}px, 0, 0)`;
+  }
+
+  function renderCatalog(filter = "all") {
+    if (!catalogGrid) return;
+    const filtered = filter === "all"
+      ? CATALOG_ITEMS
+      : CATALOG_ITEMS.filter((item) => item.category === filter);
+
+    catalogGrid.innerHTML = "";
+    filtered.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "catalog-item";
+      btn.innerHTML = `
+        <div>
+          <div class="catalog-item-top">
+            <span class="catalog-item-icon" aria-hidden="true">${item.icon}</span>
+            <span class="catalog-badge">${item.badge}</span>
+          </div>
+          <div class="catalog-item-name" style="margin-top:9px;">${item.name}</div>
+          <p class="catalog-item-short">${item.short}</p>
+        </div>
+        <div class="catalog-item-foot">
+          <span>Chi tiết</span>
+          <span aria-hidden="true">↗</span>
+        </div>
+      `;
+      btn.addEventListener("click", () => openItemSheet(item));
+      catalogGrid.appendChild(btn);
+    });
+  }
+
+  if (filterTabsWrap) {
+    const tabButtons = filterTabsWrap.querySelectorAll(".filter-tab");
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        moveFilterSlider(btn);
+        renderCatalog(btn.dataset.filter || "all");
+      });
+    });
+
+    const initialTab = filterTabsWrap.querySelector(".filter-tab.is-active");
+    requestAnimationFrame(() => moveFilterSlider(initialTab));
+    window.addEventListener("resize", () => {
+      const current = filterTabsWrap.querySelector(".filter-tab.is-active");
+      moveFilterSlider(current);
+    });
+  }
+
+  renderCatalog("all");
+
+  function openItemSheet(item) {
+    if (!itemSheet) return;
+    activeCatalogItem = item;
+    if (sheetBadge) sheetBadge.textContent = item.badge;
+    if (sheetTitle) sheetTitle.textContent = item.name;
+    if (sheetPrice) sheetPrice.textContent = item.price;
+    if (sheetDesc) sheetDesc.textContent = item.desc;
+    if (sheetPerks) {
+      sheetPerks.innerHTML = item.perks.map((p) => `<li>${p}</li>`).join("");
+    }
+
+    itemSheet.removeAttribute("hidden");
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => {
+      itemSheet.classList.add("is-open");
+    });
+  }
+
+  function closeItemSheet() {
+    if (!itemSheet || itemSheet.hasAttribute("hidden")) return;
+    itemSheet.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    setTimeout(() => {
+      itemSheet.setAttribute("hidden", "");
+    }, 300);
+  }
+
+  if (sheetCloseBtn) sheetCloseBtn.addEventListener("click", closeItemSheet);
+  document.querySelectorAll("[data-close-sheet]").forEach((el) => {
+    el.addEventListener("click", closeItemSheet);
+  });
+
+  /* =========================================================
+     9. COPY TELEGRAM, CHỐT ĐƠN 1 CHẠM & CHIA SẺ LINK
      ========================================================= */
   async function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -175,10 +464,36 @@
     }
   }
 
+  if (sheetCopyMsgBtn) {
+    sheetCopyMsgBtn.addEventListener("click", async () => {
+      if (!activeCatalogItem) return;
+      try {
+        await copyText(activeCatalogItem.orderMessage);
+        showToast("Đã sao chép mẫu tin nhắn đặt hàng");
+      } catch {
+        showToast("Không thể sao chép tự động");
+      }
+    });
+  }
+
+  if (sheetOrderBtn) {
+    sheetOrderBtn.addEventListener("click", async () => {
+      if (!activeCatalogItem) return;
+      try {
+        await copyText(activeCatalogItem.orderMessage);
+        showToast("Đã copy mẫu tin — đang mở Telegram...");
+      } catch (_) {}
+
+      const encoded = encodeURIComponent(activeCatalogItem.orderMessage);
+      const tgUrl = `${CONFIG.TELEGRAM_DM_URL}?text=${encoded}`;
+      window.open(tgUrl, "_blank", "noopener,noreferrer");
+    });
+  }
+
   const copyTelegramBtn = document.getElementById("copyTelegramBtn");
   if (copyTelegramBtn) {
     copyTelegramBtn.addEventListener("click", async () => {
-      const handle = copyTelegramBtn.dataset.copy || "@tung_tungsahurrr";
+      const handle = copyTelegramBtn.dataset.copy || CONFIG.TELEGRAM_HANDLE;
       try {
         await copyText(handle);
         showToast(`Đã sao chép ${handle}`);
@@ -195,7 +510,7 @@
         try {
           await navigator.share({
             title: "Tung $𝓪𝓱𝓾𝓻 | Admin Telegram",
-            text: "Xem trang cá nhân của Tung $𝓪𝓱𝓾𝓻",
+            text: "Xem trang cá nhân & danh mục của Tung $𝓪𝓱𝓾𝓻",
             url: CONFIG.PROFILE_URL
           });
           return;
@@ -211,7 +526,7 @@
   }
 
   /* =========================================================
-     6. BỘ ĐẾM LƯỢT XEM THEO IP + TRẠNG THÁI IP
+     10. BỘ ĐẾM LƯỢT XEM THEO IP + TRẠNG THÁI IP
      ========================================================= */
   const viewCountEl = document.getElementById("viewCount");
   const ipStatusBtn = document.getElementById("ipStatusBtn");
@@ -246,7 +561,7 @@
     countAnimated = true;
 
     const startValue = Math.max(CONFIG.BASE_VIEWS - 180, finalValue - 180);
-    const duration = 1200;
+    const duration = IS_PERF_LITE ? 750 : 1200;
     const startTime = performance.now();
 
     function step(now) {
@@ -338,7 +653,7 @@
   syncUniqueIpViews();
 
   /* =========================================================
-     7. NHẠC NỀN WEB AUDIO API BEAT-REACTIVE
+     11. NHẠC NỀN WEB AUDIO API BEAT-REACTIVE (TIẾT KIỆM CPU)
      ========================================================= */
   const audioEl = document.getElementById("bgMusic");
   const musicPillBtn = document.getElementById("musicPillBtn");
@@ -362,9 +677,7 @@
 
   function updateMusicTime() {
     if (!audioEl || !musicTimeEl) return;
-    const cur = formatTime(audioEl.currentTime);
-    const dur = formatTime(audioEl.duration);
-    musicTimeEl.textContent = `${cur} / ${dur}`;
+    musicTimeEl.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration)}`;
   }
 
   function updateMusicButtons(isPlaying) {
@@ -382,7 +695,7 @@
     try {
       audioCtx = new AudioContextClass();
       analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 256;
+      analyser.fftSize = IS_PERF_LITE ? 128 : 256;
       analyser.smoothingTimeConstant = 0.82;
 
       const source = audioCtx.createMediaElementSource(audioEl);
@@ -427,15 +740,24 @@
     audioEl.addEventListener("play", () => updateMusicButtons(true));
   }
 
-  // Vòng lặp đọc dải bass (~1.2% card, ~3.2% khung media) + nhịp thở êm khi tắt nhạc
   let smoothBass = 0;
+  let lastBeatTick = 0;
+
   function runBeatLoop(now) {
+    requestAnimationFrame(runBeatLoop);
+    if (document.hidden) return;
+
+    // Trên máy đời thấp giới hạn ~28fps để giữ mượt thao tác cuộn
+    const minDelta = IS_PERF_LITE ? 36 : 16;
+    if (now - lastBeatTick < minDelta) return;
+    lastBeatTick = now;
+
     const rootStyle = document.documentElement.style;
 
     if (audioEl && !audioEl.paused && analyser && freqData) {
       analyser.getByteFrequencyData(freqData);
       let sum = 0;
-      const bassBins = 10;
+      const bassBins = 8;
       for (let i = 0; i < bassBins; i++) {
         sum += freqData[i];
       }
@@ -444,28 +766,27 @@
 
       const cardScale = 1 + smoothBass * 0.012;
       const artScale = 1 + smoothBass * 0.032;
-      const glow = Math.min(1, smoothBass * 1.35);
-
       rootStyle.setProperty("--beat-scale", cardScale.toFixed(4));
       rootStyle.setProperty("--beat-art-scale", artScale.toFixed(4));
-      rootStyle.setProperty("--beat-glow", glow.toFixed(3));
-    } else {
+
+      if (!IS_PERF_LITE) {
+        const glow = Math.min(1, smoothBass * 1.35);
+        rootStyle.setProperty("--beat-glow", glow.toFixed(3));
+      }
+    } else if (!IS_PERF_LITE) {
       const breath = (Math.sin(now * 0.0014) + 1) * 0.5;
-      const idleCard = 1 + breath * 0.003;
-      const idleArt = 1 + breath * 0.01;
-      const idleGlow = 0.14 + breath * 0.16;
-
-      rootStyle.setProperty("--beat-scale", idleCard.toFixed(4));
-      rootStyle.setProperty("--beat-art-scale", idleArt.toFixed(4));
-      rootStyle.setProperty("--beat-glow", idleGlow.toFixed(3));
+      rootStyle.setProperty("--beat-scale", (1 + breath * 0.003).toFixed(4));
+      rootStyle.setProperty("--beat-art-scale", (1 + breath * 0.01).toFixed(4));
+      rootStyle.setProperty("--beat-glow", (0.14 + breath * 0.16).toFixed(3));
+    } else {
+      rootStyle.setProperty("--beat-scale", "1");
+      rootStyle.setProperty("--beat-art-scale", "1");
     }
-
-    requestAnimationFrame(runBeatLoop);
   }
   requestAnimationFrame(runBeatLoop);
 
   /* =========================================================
-     8. MODAL BỘ SƯU TẬP 5 VIDEO (.mp4)
+     12. MODAL BỘ SƯU TẬP 5 VIDEO (.mp4)
      ========================================================= */
   const galleryModal = document.getElementById("galleryModal");
   const dockGalleryBtn = document.getElementById("dockGalleryBtn");
@@ -542,17 +863,19 @@
   function openGallery() {
     if (!galleryModal) return;
     galleryModal.removeAttribute("hidden");
+    document.body.classList.add("modal-open");
     setGalleryIndex(galleryIndex);
   }
 
   function closeGallery() {
-    if (!galleryModal) return;
+    if (!galleryModal || galleryModal.hasAttribute("hidden")) return;
     if (galleryMainVideo) {
       try {
         galleryMainVideo.pause();
       } catch (_) {}
     }
     galleryModal.setAttribute("hidden", "");
+    document.body.classList.remove("modal-open");
   }
 
   renderGalleryThumbs();
@@ -567,14 +890,17 @@
   });
 
   window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeItemSheet();
+      closeGallery();
+    }
     if (!galleryModal || galleryModal.hasAttribute("hidden")) return;
-    if (e.key === "Escape") closeGallery();
     if (e.key === "ArrowLeft") setGalleryIndex(galleryIndex - 1);
     if (e.key === "ArrowRight") setGalleryIndex(galleryIndex + 1);
   });
 
   /* =========================================================
-     9. HẠT SÁNG NỀN BẠC NHẸ
+     13. HẠT SÁNG NỀN BẠC NHẸ (TỰ GIẢM TẢI CHO MÁY ĐỜI THẤP)
      ========================================================= */
   const canvas = document.getElementById("particleCanvas");
   if (canvas) {
@@ -582,27 +908,36 @@
     let width = 0;
     let height = 0;
     let particles = [];
+    let lastDraw = 0;
 
     function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = IS_PERF_LITE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(42, Math.max(22, Math.floor((width * height) / 28000)));
+      const maxCount = IS_PERF_LITE ? 14 : 38;
+      const count = Math.min(maxCount, Math.max(12, Math.floor((width * height) / 32000)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.4 + 0.4,
-        vx: (Math.random() - 0.5) * 0.18,
-        vy: -(Math.random() * 0.24 + 0.08),
-        a: Math.random() * 0.55 + 0.18
+        r: Math.random() * 1.3 + 0.4,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: -(Math.random() * 0.22 + 0.08),
+        a: Math.random() * 0.5 + 0.18
       }));
     }
 
-    function drawParticles() {
+    function drawParticles(now) {
+      requestAnimationFrame(drawParticles);
+      if (document.hidden || document.body.classList.contains("modal-open")) return;
+
+      const interval = IS_PERF_LITE ? 40 : 16;
+      if (now - lastDraw < interval) return;
+      lastDraw = now;
+
       ctx.clearRect(0, 0, width, height);
       for (const p of particles) {
         p.x += p.vx;
@@ -620,7 +955,6 @@
         ctx.fillStyle = `rgba(232, 238, 248, ${p.a})`;
         ctx.fill();
       }
-      requestAnimationFrame(drawParticles);
     }
 
     resizeCanvas();
