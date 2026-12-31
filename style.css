@@ -1,6 +1,6 @@
 /* =========================================================
-   TUNG PROFILE — BENTO OBSIDIAN BLACK & METALLIC SILVER
-   TỐI ƯU SHOWCASE / BÁN HÀNG & HIỆU NĂNG MOBILE ĐỜI THẤP
+   RIO PROFILE — GAMING OBSIDIAN BLACK & METALLIC SILVER
+   HỖ TRỢ ZALO QR & TỐI ƯU MƯỢT IPHONE / ANDROID ĐỜI THẤP
    ========================================================= */
 
 :root {
@@ -81,7 +81,7 @@ button {
   cursor: pointer;
 }
 
-/* ---------- NỀN LOANG & HẠT SÁNG ---------- */
+/* ---------- NỀN LƯỚI GAMING, LOANG & HẠT SÁNG ---------- */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -89,6 +89,18 @@ button {
   overflow: hidden;
   pointer-events: none;
   background: radial-gradient(circle at 50% 0%, #10131b 0%, #06070a 65%, #030406 100%);
+}
+
+.tactical-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(circle at 50% 25%, #000 18%, transparent 78%);
+  mask-image: radial-gradient(circle at 50% 25%, #000 18%, transparent 78%);
 }
 
 .aura {
@@ -147,7 +159,7 @@ button {
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.55;
+  opacity: 0.52;
 }
 
 /* ---------- BỐ CỤC CHÍNH ---------- */
@@ -200,21 +212,21 @@ button {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.24) 48%,
-    rgba(255, 255, 255, 0.42) 52%,
+    rgba(255, 255, 255, 0.22) 48%,
+    rgba(255, 255, 255, 0.4) 52%,
     transparent 100%
   );
   transform: skewX(-22deg) translate3d(0, 0, 0);
   pointer-events: none;
-  animation: silverSheen 5.8s ease-in-out infinite;
+  animation: silverSheen 6s ease-in-out infinite;
 }
 
 @keyframes silverSheen {
-  0%, 62% {
+  0%, 64% {
     transform: skewX(-22deg) translate3d(0, 0, 0);
     opacity: 0;
   }
-  70% {
+  72% {
     opacity: 1;
   }
   100% {
@@ -261,7 +273,7 @@ button {
 
 /* ---------- KHỐI 1: HERO PANEL ---------- */
 .hero-card {
-  padding: 22px 18px 18px;
+  padding: 18px 18px 18px;
   background: var(--card-dark);
 }
 
@@ -297,7 +309,30 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 15px;
+  gap: 14px;
+}
+
+.hero-game-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #e6ecf7;
+}
+
+.tag-pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
 }
 
 .hero-top-grid {
@@ -401,10 +436,10 @@ button {
 
 .role-text {
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 
 .hero-actions {
@@ -536,12 +571,12 @@ button {
   font-weight: 600;
 }
 
-/* ---------- DẢI MARQUEE UY TÍN ---------- */
+/* ---------- DẢI MARQUEE GAMING ---------- */
 .marquee-bar {
   overflow: hidden;
   border-radius: 999px;
   padding: 9px 0;
-  background: rgba(13, 15, 21, 0.84);
+  background: rgba(13, 15, 21, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.12);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -551,7 +586,7 @@ button {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marqueeScroll 20s linear infinite;
+  animation: marqueeScroll 22s linear infinite;
 }
 
 .marquee-group {
@@ -561,15 +596,15 @@ button {
   padding-right: 16px;
   font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(232, 238, 248, 0.82);
+  color: rgba(236, 241, 250, 0.86);
   white-space: nowrap;
 }
 
 .mq-dot {
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.42);
 }
 
 @keyframes marqueeScroll {
@@ -577,49 +612,49 @@ button {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* ---------- CỤM NÚT TAB CHUYỂN APP (TG / TIKTOK / FB) ---------- */
+/* ---------- CỤM 4 NÚT CHUYỂN APP 2x2 ---------- */
 .app-tabs-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 9px;
 }
 
 .app-tab-btn {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 13px 8px 12px;
-  border-radius: 22px;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 20px;
+  text-align: left;
   background: linear-gradient(155deg, rgba(26, 29, 38, 0.94), rgba(10, 12, 17, 0.96));
   border: 1px solid var(--rim-tint);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 12px 26px rgba(0, 0, 0, 0.42);
+    0 10px 24px rgba(0, 0, 0, 0.42);
   transition: transform 0.2s var(--spring), border-color 0.25s ease, background 0.25s ease;
 }
 
 .app-tab-btn:hover {
-  transform: translate3d(0, -3px, 0);
-  border-color: rgba(255, 255, 255, 0.55);
+  transform: translate3d(0, -2px, 0);
+  border-color: rgba(255, 255, 255, 0.52);
   background: linear-gradient(155deg, rgba(36, 40, 52, 0.96), rgba(14, 16, 22, 0.98));
 }
 
 .app-tab-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
 }
 
 .app-tab-icon {
   width: 36px;
   height: 36px;
-  border-radius: 13px;
-  display: flex;
+  border-radius: 12px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   background: linear-gradient(145deg, #ffffff 0%, #c6cedd 100%);
   color: #080a0f;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.34);
 }
 
 .app-tab-icon svg {
@@ -627,21 +662,50 @@ button {
   height: 18px;
 }
 
+.zalo-mark {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #080a0f;
+}
+
+.zalo-mark-light {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f5f7fb;
+}
+
+.app-tab-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
 .app-tab-name {
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #f5f7fc;
-  letter-spacing: -0.01em;
+  color: #f6f8fc;
+  line-height: 1.2;
 }
 
 .app-tab-sub {
-  font-size: 10.5px;
+  margin-top: 2px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-muted);
-  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.app-tab-arrow {
+  font-size: 13px;
+  color: rgba(235, 240, 250, 0.65);
+  flex-shrink: 0;
 }
 
 /* ---------- KHỐI 2: BENTO 2 Ô KÍNH BẠC ---------- */
@@ -677,12 +741,13 @@ button {
 }
 
 .mini-tag {
+  font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 4px 8px;
   border-radius: 999px;
-  background: rgba(13, 16, 22, 0.08);
+  background: rgba(13, 16, 22, 0.09);
   color: var(--text-dark);
 }
 
@@ -799,7 +864,7 @@ button {
   line-height: 1;
 }
 
-/* ---------- KHỐI 3: DANH MỤC CUNG CẤP 2x2 ---------- */
+/* ---------- KHỐI 3: DANH MỤC DỊCH VỤ GAME 2x2 ---------- */
 .catalog-panel {
   padding: 16px;
   display: flex;
@@ -813,8 +878,16 @@ button {
   gap: 11px;
 }
 
+.catalog-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .catalog-eyebrow {
   display: block;
+  font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -827,6 +900,18 @@ button {
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #f7f9fd;
+}
+
+.status-pill-mini {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #eef3fb;
 }
 
 .filter-tabs {
@@ -879,18 +964,18 @@ button {
   justify-content: space-between;
   gap: 10px;
   padding: 13px;
-  min-height: 132px;
+  min-height: 136px;
   border-radius: 20px;
   text-align: left;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
   transition: transform 0.2s var(--spring), border-color 0.25s ease, background 0.25s ease;
 }
 
 .catalog-item:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: rgba(255, 255, 255, 0.34);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.38);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
 }
 
 .catalog-item:active {
@@ -905,25 +990,26 @@ button {
 }
 
 .catalog-item-icon {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 15px;
 }
 
 .catalog-badge {
+  font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 9.5px;
   font-weight: 700;
   padding: 3px 7px;
   border-radius: 999px;
-  background: rgba(226, 232, 242, 0.14);
-  color: #e9eef8;
-  letter-spacing: 0.02em;
+  background: rgba(226, 232, 242, 0.15);
+  color: #edf2fb;
+  letter-spacing: 0.04em;
 }
 
 .catalog-item-name {
@@ -947,8 +1033,8 @@ button {
   font-size: 11px;
   font-weight: 600;
   color: #dce3f0;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 5px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .process-strip {
@@ -1006,6 +1092,7 @@ button {
 }
 
 .banner-eyebrow {
+  font-family: "Space Grotesk", "Inter", sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1044,7 +1131,7 @@ button {
   object-fit: cover;
 }
 
-/* ---------- KHỐI 5: THẺ MẠNG XÃ HỘI NGANG (TIKTOK & FACEBOOK) ---------- */
+/* ---------- KHỐI 5: THẺ MẠNG XÃ HỘI NGANG ---------- */
 .social-stack {
   display: flex;
   flex-direction: column;
@@ -1052,11 +1139,13 @@ button {
 }
 
 .social-row-card {
+  width: 100%;
   padding: 13px 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  text-align: left;
 }
 
 .social-row-card:hover {
@@ -1114,460 +1203,4 @@ button {
   padding: 7px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #eef2f8;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-/* ---------- THANH DOCK DƯỚI CÙNG ---------- */
-.dock-wrap {
-  position: fixed;
-  bottom: max(16px, env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translate3d(-50%, 0, 0);
-  z-index: 40;
-}
-
-.dock-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 999px;
-  background: rgba(11, 13, 18, 0.86);
-  border: 1px solid var(--rim-tint);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: border-color 1.8s ease;
-}
-
-.dock-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(145deg, #212530 0%, #090b10 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #f1f4fa;
-  font-size: 16px;
-  font-weight: 700;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.22),
-    0 6px 14px rgba(0, 0, 0, 0.5);
-  transition: transform 0.18s var(--spring), border-color 0.2s ease;
-}
-
-.dock-btn:hover {
-  transform: translate3d(0, -2px, 0);
-  border-color: rgba(255, 255, 255, 0.42);
-}
-
-.dock-btn:active {
-  transform: scale(0.92);
-}
-
-.dock-btn-plus {
-  background: linear-gradient(145deg, #ffffff 0%, #c6cedd 100%);
-  color: #08090d;
-  font-size: 21px;
-  border-color: rgba(255, 255, 255, 0.9);
-}
-
-.icon-dock {
-  width: 18px;
-  height: 18px;
-}
-
-/* ---------- BOTTOM SHEET CHI TIẾT & CHỐT ĐƠN ---------- */
-.sheet-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 130;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.sheet-modal[hidden] {
-  display: none;
-}
-
-.sheet-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(3, 4, 7, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  transition: opacity 0.28s ease;
-}
-
-.sheet-modal.is-open .sheet-backdrop {
-  opacity: 1;
-}
-
-.sheet-panel {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 472px;
-  padding: 12px 20px max(24px, env(safe-area-inset-bottom));
-  border-radius: 28px 28px 0 0;
-  background: linear-gradient(165deg, rgba(24, 27, 36, 0.98), rgba(9, 11, 16, 0.99));
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.72);
-  transform: translate3d(0, 100%, 0);
-  transition: transform 0.34s var(--spring);
-}
-
-.sheet-modal.is-open .sheet-panel {
-  transform: translate3d(0, 0, 0);
-}
-
-.sheet-handle {
-  width: 42px;
-  height: 4px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.25);
-  margin: 0 auto 14px;
-}
-
-.sheet-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-}
-
-.sheet-badge {
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #eef3fc;
-}
-
-.sheet-close {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
-  color: #f4f6fa;
-  font-size: 13px;
-}
-
-.sheet-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.sheet-price {
-  margin-top: 4px;
-  font-family: "Space Grotesk", "Inter", sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: #cfd8e8;
-}
-
-.sheet-desc {
-  margin-top: 10px;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.sheet-perks {
-  list-style: none;
-  margin: 14px 0 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.sheet-perks li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: #e9eef8;
-  padding: 8px 11px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.sheet-perks li::before {
-  content: "✓";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffffff, #bec7d8);
-  color: #080a0f;
-  font-size: 11px;
-  font-weight: 800;
-  flex-shrink: 0;
-}
-
-.sheet-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.sheet-order-btn,
-.sheet-copy-btn {
-  width: 100%;
-  height: 45px;
-}
-
-/* ---------- MODAL BỘ SƯU TẬP 5 VIDEO ---------- */
-.gallery-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.gallery-modal[hidden] {
-  display: none;
-}
-
-.gallery-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(3, 4, 7, 0.84);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.gallery-sheet {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 440px;
-  padding: 18px;
-  border-radius: 26px;
-  background: linear-gradient(160deg, rgba(22, 25, 34, 0.97), rgba(9, 11, 16, 0.99));
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.gallery-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.gallery-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #f6f8fc;
-}
-
-.gallery-counter {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.gallery-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f4fa;
-  font-size: 14px;
-}
-
-.gallery-stage {
-  display: grid;
-  grid-template-columns: 36px 1fr 36px;
-  align-items: center;
-  gap: 8px;
-}
-
-.gallery-image-box {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #07090d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.gallery-image-box video,
-.gallery-image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gallery-image-box [hidden] {
-  display: none;
-}
-
-.gallery-nav {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 20px;
-  color: #ffffff;
-}
-
-.gallery-thumbs {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-
-.gallery-thumb-btn {
-  aspect-ratio: 1 / 1;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 2px solid transparent;
-  opacity: 0.56;
-  background: #090b10;
-  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-.gallery-thumb-btn.is-active {
-  opacity: 1;
-  border-color: #ffffff;
-  transform: scale(1.04);
-}
-
-.gallery-thumb-btn video,
-.gallery-thumb-btn img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-
-/* ---------- TOAST THÔNG BÁO ---------- */
-.toast {
-  position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translate3d(-50%, -18px, 0);
-  z-index: 200;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(14, 16, 22, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #f4f7fc;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s var(--spring);
-}
-
-.toast.is-visible {
-  opacity: 1;
-  transform: translate3d(-50%, 0, 0);
-}
-
-/* =========================================================
-   CHẾ ĐỘ TỐI ƯU MƯỢT CHO IPHONE / ANDROID ĐỜI THẤP (.perf-lite)
-   Giảm tải GPU: tắt backdrop-filter nặng, giảm blur nền,
-   bỏ box-shadow động theo từng khung hình để khóa mượt 60fps
-   ========================================================= */
-html.perf-lite .aura {
-  filter: blur(42px);
-  animation: none !important;
-}
-
-html.perf-lite .silver-glass,
-html.perf-lite .obsidian-card,
-html.perf-lite .dock-bar,
-html.perf-lite .sheet-backdrop,
-html.perf-lite .gallery-backdrop {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-html.perf-lite .silver-glass {
-  background: linear-gradient(145deg, #f0f2f7 0%, #d4dae6 60%, #c4ccd9 100%);
-}
-
-html.perf-lite .obsidian-card {
-  background: linear-gradient(145deg, #151820, #0b0d12);
-}
-
-html.perf-lite .dock-bar {
-  background: rgba(12, 14, 20, 0.96);
-}
-
-html.perf-lite .hero-bg-img {
-  filter: brightness(0.36) saturate(0.5);
-  transform: scale(1.03);
-}
-
-html.perf-lite .beat-card {
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
-}
-
-html.perf-lite .reveal-item {
-  filter: none !important;
-  transition: opacity 0.45s ease, transform 0.45s var(--spring);
-}
-
-/* Tôn trọng cài đặt Giảm chuyển động của hệ điều hành */
-@media (prefers-reduced-motion: reduce) {
-  .aura,
-  .marquee-track,
-  .sheen-surface::after {
-    animation: none !important;
-  }
-  .reveal-item {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-}
-
-/* ---------- RESPONSIVE MÀN HÌNH NHỎ ---------- */
-@media (max-width: 375px) {
-  .bento-two-col,
-  .catalog-grid {
-    gap: 9px;
-  }
-  .quote-card,
-  .music-card,
-  .catalog-item {
-    padding: 11px;
-  }
-  .display-name {
-    font-size: 21px;
-  }
-  .pill-btn {
-    font-size: 12px;
-  }
-  .process-strip {
-    font-size: 10px;
-    padding: 8px 9px;
-  }
-}
+  border: 1px solid rgba(
