@@ -53,8 +53,8 @@
       category: "service",
       icon: "❖",
       badge: "Mới",
-      name: "Setup Profile & Kênh",
-      short: "Thiết kế giao diện giới thiệu cá nhân chuẩn mượt trên mobile.",
+      name: "Cung Cấp Cheat FF & Menu",
+      short: "Hỗ Trợ Mọi Loại Menu-Ipa,Tipa Bá Nhất Hiện Nay Trên Mobile.",
       price: "Thỏa thuận",
       desc: "Dựng trang giới thiệu cá nhân hoặc tối ưu kênh hiển thị theo phong cách tối giản, chạy nhẹ trên cả iPhone lẫn Android.",
       perks: [
