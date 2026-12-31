@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06070a" />
-  <title>Tung $𝓪𝓱𝓾𝓻 | Admin Telegram</title>
-  <meta name="description" content="Trang cá nhân chính thức của Tung $𝓪𝓱𝓾𝓻 — Admin | Telegram. Kết nối Cộng Đồng Vip và TikTok." />
+  <title>Tung $𝓪𝓱𝓾𝓻 | Admin Telegram & Cung Cấp Dịch Vụ</title>
+  <meta name="description" content="Trang cá nhân & danh mục cung cấp chính thức của Tung $𝓪𝓱𝓾𝓻 — Admin | Telegram. Kết nối Cộng Đồng Vip, TikTok và Facebook." />
 
   <meta property="og:title" content="Tung $𝓪𝓱𝓾𝓻 — Admin | Telegram" />
-  <meta property="og:description" content="Hồ sơ cá nhân & Cộng Đồng Vip Telegram." />
+  <meta property="og:description" content="Hồ sơ cá nhân, Danh mục cung cấp & Cộng Đồng Vip." />
   <meta property="og:url" content="https://long2010-dotcom.github.io/RioProfile/" />
   <meta property="og:image" content="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800" />
 
@@ -59,17 +59,18 @@
     <section class="bento-stack">
 
       <!-- KHỐI 1: HERO PANEL -->
-      <article class="card hero-card beat-card">
+      <article class="card hero-card beat-card reveal-item" style="--stagger: 0;">
         <div class="hero-bg-wrap" aria-hidden="true">
           <video
             src="img5.mp4"
             class="hero-bg-img auto-loop-video"
+            data-bg-video="1"
             autoplay
             loop
             muted
             playsinline
             disablepictureinpicture
-            preload="auto"
+            preload="metadata"
             poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
             data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
           ></video>
@@ -94,7 +95,7 @@
                   muted
                   playsinline
                   disablepictureinpicture
-                  preload="auto"
+                  preload="metadata"
                   aria-label="Avatar Tung $𝓪𝓱𝓾𝓻"
                   poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
                   data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
@@ -124,7 +125,7 @@
               href="https://t.me/lienminhokmod"
               target="_blank"
               rel="noopener noreferrer"
-              class="pill-btn pill-silver"
+              class="pill-btn pill-silver sheen-surface"
             >
               <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.5 3.3c.9.7 2.2.2 2.4-.9l1.2-14.7zM9.6 14.3l7.8-6.8-5.9 8.1-.4 2.8-1.3-4.1z"/>
@@ -146,12 +147,12 @@
             </button>
           </div>
 
-          <!-- Thanh đồng hồ VN + trạng thái IP -->
+          <!-- Thanh đồng hồ VN + trạng thái nhận đơn + IP -->
           <div class="hero-meta-bar">
             <div class="meta-chip" title="Giờ Việt Nam (GMT+7)">
-              <span class="meta-dot"></span>
+              <span class="meta-dot" id="workStatusDot"></span>
               <span id="vnClock">--:--:--</span>
-              <span class="meta-sub">VN</span>
+              <span class="meta-sub" id="workStatusText">Nhận đơn</span>
             </div>
 
             <button id="ipStatusBtn" type="button" class="meta-chip meta-chip-btn" aria-expanded="false">
@@ -160,7 +161,7 @@
             </button>
           </div>
 
-          <!-- Khung hiển thị chi tiết IP khi bấm -->
+          <!-- Khung hiển thị chi tiết IP & Chế độ mượt khi bấm -->
           <div id="ipInfoDrawer" class="ip-drawer" hidden>
             <div class="ip-drawer-row">
               <span>IP hiện tại</span>
@@ -170,12 +171,90 @@
               <span>Bộ đếm IP</span>
               <strong id="ipCountStatus">Đang đồng bộ...</strong>
             </div>
+            <div class="ip-drawer-row">
+              <span>Hiệu năng máy</span>
+              <strong id="perfModeText">Tiêu chuẩn</strong>
+            </div>
           </div>
         </div>
       </article>
 
+      <!-- DẢI MARQUEE UY TÍN CHẠY MƯỢT -->
+      <div class="marquee-bar reveal-item" style="--stagger: 1;" aria-label="Điểm nổi bật">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>GIAO DỊCH NHANH GỌN</span>
+            <span class="mq-dot">✦</span>
+            <span>HỖ TRỢ TRỰC TIẾP 1-1</span>
+            <span class="mq-dot">✦</span>
+            <span>UY TÍN 2026</span>
+            <span class="mq-dot">✦</span>
+            <span>CỘNG ĐỒNG VIP</span>
+            <span class="mq-dot">✦</span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>GIAO DỊCH NHANH GỌN</span>
+            <span class="mq-dot">✦</span>
+            <span>HỖ TRỢ TRỰC TIẾP 1-1</span>
+            <span class="mq-dot">✦</span>
+            <span>UY TÍN 2026</span>
+            <span class="mq-dot">✦</span>
+            <span>CỘNG ĐỒNG VIP</span>
+            <span class="mq-dot">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỤM NÚT TAB CHUYỂN APP NHANH (TELEGRAM / TIKTOK / FACEBOOK) -->
+      <section class="app-tabs-grid reveal-item" style="--stagger: 2;" aria-label="Liên kết ứng dụng nhanh">
+        <a
+          href="https://t.me/tung_tungsahurrr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="app-tab-btn app-tab-tg sheen-surface"
+        >
+          <span class="app-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.5 3.3c.9.7 2.2.2 2.4-.9l1.2-14.7zM9.6 14.3l7.8-6.8-5.9 8.1-.4 2.8-1.3-4.1z"/>
+            </svg>
+          </span>
+          <span class="app-tab-name">Telegram</span>
+          <span class="app-tab-sub">Nhắn Admin ↗</span>
+        </a>
+
+        <a
+          href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="app-tab-btn app-tab-tt sheen-surface"
+        >
+          <span class="app-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </span>
+          <span class="app-tab-name">TikTok</span>
+          <span class="app-tab-sub">@vevewhefsxw ↗</span>
+        </a>
+
+        <a
+          href="https://www.facebook.com/share/1QnAiX3DJF/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="app-tab-btn app-tab-fb sheen-surface"
+        >
+          <span class="app-tab-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+            </svg>
+          </span>
+          <span class="app-tab-name">Facebook</span>
+          <span class="app-tab-sub">Trang cá nhân ↗</span>
+        </a>
+      </section>
+
       <!-- KHỐI 2: BENTO 2 Ô KÍNH BẠC -->
-      <div class="bento-two-col">
+      <div class="bento-two-col reveal-item" style="--stagger: 3;">
         <!-- Ô trái: Trích dẫn + Vào nhóm -->
         <article class="card silver-glass quote-card beat-card">
           <div class="quote-head">
@@ -187,12 +266,12 @@
               muted
               playsinline
               disablepictureinpicture
-              preload="auto"
+              preload="metadata"
               aria-label="Avatar nhỏ"
               poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
               data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
             ></video>
-            <span class="mini-tag">TUNG • VIP</span>
+            <span class="mini-tag">RIO • VIP</span>
           </div>
 
           <p class="quote-text">
@@ -221,7 +300,7 @@
               muted
               playsinline
               disablepictureinpicture
-              preload="auto"
+              preload="metadata"
               aria-label="Video nghệ thuật"
               poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
               data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
@@ -239,17 +318,57 @@
         </article>
       </div>
 
-      <!-- KHỐI 3: BANNER NGANG CỘNG ĐỒNG VIP -->
+      <!-- KHỐI 3 (MỚI): DANH MỤC CUNG CẤP 2x2 + TAB LỌC TRƯỢT LÒ XO -->
+      <section class="card obsidian-card catalog-panel reveal-item" style="--stagger: 4;" aria-label="Danh mục cung cấp">
+        <div class="catalog-head">
+          <div>
+            <span class="catalog-eyebrow">SHOWCASE & SERVICES</span>
+            <h2 class="catalog-title">Danh mục cung cấp</h2>
+          </div>
+
+          <!-- Thanh lọc trượt đàn hồi -->
+          <div class="filter-tabs" id="catalogFilterTabs" role="tablist" aria-label="Lọc danh mục">
+            <span class="filter-slider" id="filterSlider" aria-hidden="true"></span>
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">Tất cả</button>
+            <button type="button" class="filter-tab" data-filter="service" role="tab" aria-selected="false">Dịch vụ</button>
+            <button type="button" class="filter-tab" data-filter="supply" role="tab" aria-selected="false">Cung cấp</button>
+          </div>
+        </div>
+
+        <!-- Lưới 2x2 render từ script.js -->
+        <div class="catalog-grid" id="catalogGrid"></div>
+
+        <!-- Quy trình 3 bước gọn -->
+        <div class="process-strip" aria-label="Quy trình giao dịch">
+          <div class="process-step">
+            <span class="step-num">01</span>
+            <span>Chọn mục</span>
+          </div>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <div class="process-step">
+            <span class="step-num">02</span>
+            <span>Nhắn Admin</span>
+          </div>
+          <span class="process-arrow" aria-hidden="true">→</span>
+          <div class="process-step">
+            <span class="step-num">03</span>
+            <span>Bàn giao gọn</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- KHỐI 4: BANNER NGANG CỘNG ĐỒNG VIP -->
       <a
         href="https://t.me/lienminhokmod"
         target="_blank"
         rel="noopener noreferrer"
-        class="card silver-glass banner-card beat-card"
+        class="card silver-glass banner-card beat-card sheen-surface reveal-item"
+        style="--stagger: 5;"
       >
         <div class="banner-text">
           <span class="banner-eyebrow">TELEGRAM CHANNEL</span>
           <h2 class="banner-title">Cộng Đồng Vip</h2>
-          <p class="banner-sub">t.me/lienminhokmod • Kết nối & cập nhật nhanh</p>
+          <p class="banner-sub">t.me/lienminhokmod • Cập nhật & kết nối nhanh</p>
         </div>
 
         <div class="banner-thumb-wrap">
@@ -261,7 +380,7 @@
             muted
             playsinline
             disablepictureinpicture
-            preload="auto"
+            preload="metadata"
             aria-label="Cộng Đồng Vip"
             poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
             data-fallback="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
@@ -269,31 +388,53 @@
         </div>
       </a>
 
-      <!-- KHỐI 4: THẺ TIKTOK NGANG -->
-      <a
-        href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="card obsidian-card tiktok-card beat-card"
-      >
-        <div class="tiktok-left">
-          <div class="tiktok-icon-box" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
-            </svg>
+      <!-- KHỐI 5: THẺ MẠNG XÃ HỘI NGANG (TIKTOK & FACEBOOK) -->
+      <div class="social-stack reveal-item" style="--stagger: 6;">
+        <a
+          href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card obsidian-card social-row-card beat-card"
+        >
+          <div class="social-left">
+            <div class="social-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <span class="social-title">TikTok</span>
+              <span class="social-handle">@vevewhefsxw_alo</span>
+            </div>
           </div>
-          <div class="tiktok-meta">
-            <span class="tiktok-title">TikTok</span>
-            <span class="tiktok-handle">@vevewhefsxw_alo</span>
+          <span class="social-pill-cta">Mở App ↗</span>
+        </a>
+
+        <a
+          href="https://www.facebook.com/share/1QnAiX3DJF/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card obsidian-card social-row-card beat-card"
+        >
+          <div class="social-left">
+            <div class="social-icon-box" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+              </svg>
+            </div>
+            <div class="social-meta">
+              <span class="social-title">Facebook</span>
+              <span class="social-handle">Kết nối & trao đổi trực tiếp</span>
+            </div>
           </div>
-        </div>
-        <span class="tiktok-arrow" aria-hidden="true">↗</span>
-      </a>
+          <span class="social-pill-cta">Mở App ↗</span>
+        </a>
+      </div>
 
     </section>
   </main>
 
-  <!-- KHỐI 5: THANH DOCK DƯỚI CÙNG -->
+  <!-- THANH DOCK DƯỚI CÙNG -->
   <nav class="dock-wrap" aria-label="Thanh công cụ nhanh">
     <div class="dock-bar">
       <button id="dockThemeBtn" type="button" class="dock-btn" title="Đổi màu loang" aria-label="Đổi màu loang">
@@ -315,15 +456,15 @@
       </button>
 
       <a
-        href="https://www.tiktok.com/@vevewhefsxw_alo?_r=1&_t=ZS-9CKgkCYcv0q"
+        href="https://www.facebook.com/share/1QnAiX3DJF/?mibextid=wwXIfr"
         target="_blank"
         rel="noopener noreferrer"
         class="dock-btn"
-        title="TikTok @vevewhefsxw_alo"
-        aria-label="Mở TikTok"
+        title="Mở Facebook"
+        aria-label="Mở Facebook"
       >
         <svg class="icon-dock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
         </svg>
       </a>
 
@@ -332,6 +473,38 @@
       </button>
     </div>
   </nav>
+
+  <!-- BOTTOM SHEET CHI TIẾT DANH MỤC & CHỐT ĐƠN TELEGRAM -->
+  <div id="itemSheet" class="sheet-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-backdrop" data-close-sheet></div>
+    <div class="sheet-panel">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="sheet-top">
+        <span class="sheet-badge" id="sheetBadge">Nổi bật</span>
+        <button id="sheetCloseBtn" type="button" class="sheet-close" aria-label="Đóng chi tiết">✕</button>
+      </div>
+
+      <h3 class="sheet-title" id="sheetTitle">Tên danh mục</h3>
+      <p class="sheet-price" id="sheetPrice">Liên hệ báo giá</p>
+      <p class="sheet-desc" id="sheetDesc"></p>
+
+      <ul class="sheet-perks" id="sheetPerks"></ul>
+
+      <div class="sheet-actions">
+        <button id="sheetOrderBtn" type="button" class="pill-btn pill-silver sheen-surface sheet-order-btn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.9 4.6c.3-1.2-.8-2.2-2-1.7L2.8 9.6c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.3.5l2.5-2.5 4.5 3.3c.9.7 2.2.2 2.4-.9l1.2-14.7zM9.6 14.3l7.8-6.8-5.9 8.1-.4 2.8-1.3-4.1z"/>
+          </svg>
+          <span>Chốt đơn qua Telegram</span>
+        </button>
+
+        <button id="sheetCopyMsgBtn" type="button" class="pill-btn pill-obsidian sheet-copy-btn">
+          Sao chép mẫu tin nhắn
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL BỘ SƯU TẬP 5 VIDEO -->
   <div id="galleryModal" class="gallery-modal" hidden role="dialog" aria-modal="true" aria-label="Bộ sưu tập video">
@@ -356,7 +529,7 @@
             muted
             playsinline
             disablepictureinpicture
-            preload="auto"
+            preload="metadata"
             poster="https://lh3.googleusercontent.com/d/1Zs2eR28v1IDJj8Kw4o53a9gPk97prnTp=s800"
           ></video>
           <img
